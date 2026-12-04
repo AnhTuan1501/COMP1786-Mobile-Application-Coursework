@@ -29,3 +29,6 @@ obj/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local screenshots (not for submission)
+screenshots/
