@@ -390,7 +390,7 @@
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
         <!-- Top bar: same ivory as the page, charcoal title, gold actions -->
-        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource PageBg}, Dark={StaticResource DarkBackground}}" />
+        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource DarkBackground}}" />
         <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
         <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
         <Setter Property="Shell.DisabledColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
@@ -485,7 +485,8 @@
     <!-- Small chip: light teal background, teal text -->
     <Style x:Key="Chip" TargetType="Border">
         <Setter Property="StrokeShape" Value="RoundRectangle 4" />
-        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#BFE6EC, Dark={StaticResource DarkLine}}" />
         <Setter Property="Padding" Value="6,2" />
         <Setter Property="VerticalOptions" Value="Center" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ChipBg}, Dark={StaticResource DarkChipBg}}" />
@@ -497,6 +498,7 @@
     </Style>
     <!-- Grey variant of the chip -->
     <Style x:Key="ChipGrey" TargetType="Border" BasedOn="{StaticResource Chip}">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Line}, Dark={StaticResource DarkLine}}" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Soft}, Dark={StaticResource DarkLine}}" />
     </Style>
     <Style x:Key="ChipGreyText" TargetType="Label" BasedOn="{StaticResource ChipText}">
