@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "744244588909",
+    "firebase_url": "https://event-management-6d467-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "event-management-6d467",
+    "storage_bucket": "event-management-6d467.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:744244588909:android:ab046d5ce7c5a32cc7aa64",
+        "android_client_info": {
+          "package_name": "com.coursework.conferenceadmin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAqxna2x7O_vNs_x3XdeOl943X_FxDLNE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

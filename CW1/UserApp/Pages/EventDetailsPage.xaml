@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:UserApp.Models"
+             x:Class="UserApp.Pages.EventDetailsPage"
+             x:DataType="models:Event"
+             Title="Event Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="0,8,0,24">
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Name}" Style="{StaticResource TitleLabel}" FontSize="22" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Border Style="{StaticResource ChipBorder}">
+                            <Label Text="{Binding Type}" Style="{StaticResource ChipLabel}" />
+                        </Border>
+                        <Border Style="{StaticResource ChipBorder}">
+                            <Label Text="{Binding Status}" Style="{StaticResource ChipLabel}" />
+                        </Border>
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding Date, StringFormat='Date: {0}'}" Style="{StaticResource DetailLabel}" />
+                    <Label Text="{Binding Location, StringFormat='Location: {0}'}" Style="{StaticResource DetailLabel}" />
+                    <Label Text="{Binding Organiser, StringFormat='Organiser: {0}'}" Style="{StaticResource DetailLabel}" />
+                    <Label x:Name="descriptionLabel" Style="{StaticResource DetailLabel}" />
+                    <Label x:Name="emailLabel" Style="{StaticResource DetailLabel}" />
+                    <Label x:Name="phoneLabel" Style="{StaticResource DetailLabel}" />
+
+                    <Button x:Name="favouriteButton" Clicked="OnFavouriteClicked" Margin="0,8,0,0" />
+                    <Button Text="Export schedule" Clicked="OnExportClicked"
+                            BackgroundColor="Transparent" BorderColor="{StaticResource Primary}" BorderWidth="1"
+                            TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="sessionsHeader" Text="Sessions" Style="{StaticResource SectionLabel}" />
+            <Label x:Name="sessionsMessage" Style="{StaticResource MessageLabel}" IsVisible="False" />
+
+            <!-- Sessions of this event, sorted by time -->
+            <VerticalStackLayout x:Name="sessionsList">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Session">
+                        <Border Style="{StaticResource CardBorder}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSessionTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="64,*">
+                                <Label Text="{Binding Time}" FontSize="18" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding SpeakerAndRoom}" Style="{StaticResource DetailLabel}" />
+                                    <Label Text="{Binding Type}" Style="{StaticResource DetailLabel}" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

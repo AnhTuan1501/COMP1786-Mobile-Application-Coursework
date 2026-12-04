@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">BMI Calculator</string>
+
+    <string name="title">Check your Body Mass Index</string>
+    <string name="subtitle">Enter your weight and height, choose the units, then tap Calculate.</string>
+
+    <string name="weight_label">Weight</string>
+    <string name="height_label">Height</string>
+    <string name="unit_description">Unit</string>
+
+    <string name="calculate">Calculate</string>
+    <string name="clear">Clear</string>
+
+    <string name="your_bmi">Your BMI</string>
+    <string name="category_label">Category</string>
+    <string name="legend_title">BMI ranges (adults)</string>
+
+    <string-array name="weight_units">
+        <item>kg</item>
+        <item>lb</item>
+    </string-array>
+
+    <string-array name="height_units">
+        <item>cm</item>
+        <item>m</item>
+        <item>in</item>
+    </string-array>
+
+    <!-- Categories -->
+    <string name="category_underweight">Underweight</string>
+    <string name="category_normal">Normal</string>
+    <string name="category_overweight">Overweight</string>
+    <string name="category_obese">Obese</string>
+
+    <!-- Legend boxes: name on the first line, range on the second -->
+    <string name="legend_underweight">Underweight\nbelow 18.5</string>
+    <string name="legend_normal">Normal\n18.5 – 24.9</string>
+    <string name="legend_overweight">Overweight\n25 – 29.9</string>
+    <string name="legend_obese">Obese\n30 and over</string>
+
+    <string name="advice_underweight">You are below the healthy range. A balanced diet with enough energy may help.</string>
+    <string name="advice_normal">You are in the healthy range. Keep up your current habits.</string>
+    <string name="advice_overweight">You are above the healthy range. More activity and a balanced diet may help.</string>
+    <string name="advice_obese">You are well above the healthy range. It may help to talk to a doctor.</string>
+
+    <!-- Error messages -->
+    <string name="error_empty_weight">Please enter your weight</string>
+    <string name="error_empty_height">Please enter your height</string>
+    <string name="error_not_number">Please enter a valid number</string>
+    <string name="error_not_positive">The value must be greater than 0</string>
+    <string name="error_weight_range">Weight must be between %1$s and %2$s %3$s</string>
+    <string name="error_height_range">Height must be between %1$s and %2$s %3$s</string>
+    <string name="error_calculation">BMI could not be calculated, please check the values</string>
+</resources>

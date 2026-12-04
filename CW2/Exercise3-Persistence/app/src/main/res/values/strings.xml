@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">Event Manager Plus</string>
+    <string name="add_event_title">Add Event</string>
+    <string name="edit_event_title">Edit Event</string>
+
+    <!-- Main screen -->
+    <string name="add_event">Add Event</string>
+    <string name="empty_list">No events yet.\nTap \"Add Event\" to create your first event.</string>
+    <string name="event_count">Total events: %1$d</string>
+    <string name="event_added">Event added</string>
+    <string name="event_updated">Event updated</string>
+    <string name="event_deleted">Event deleted</string>
+    <string name="list_hint">Tap an event to edit it, long-press to delete it.</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_title">Delete this event?</string>
+    <string name="delete_message">\"%1$s\" will be removed permanently.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_event">Delete event</string>
+
+    <!-- Event card -->
+    <string name="card_date">Date: %1$s</string>
+    <string name="card_location">Location: %1$s</string>
+    <string name="card_organiser">Organiser: %1$s</string>
+
+    <!-- Add form -->
+    <string name="hint_name">Event name</string>
+    <string name="hint_date">Event date (dd/mm/yyyy)</string>
+    <string name="hint_location">Event location</string>
+    <string name="hint_organiser">Event organiser</string>
+    <string name="label_type">Event type</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="label_status">Event status</string>
+    <string name="button_add">Add</string>
+    <string name="button_save">Save changes</string>
+
+    <!-- Predefined status choices (the first one is the default) -->
+    <string-array name="event_statuses">
+        <item>Upcoming</item>
+        <item>Completed</item>
+        <item>Cancelled</item>
+    </string-array>
+
+    <string-array name="event_types">
+        <item>Choose a type…</item>
+        <item>Conference</item>
+        <item>Workshop</item>
+        <item>Seminar</item>
+        <item>Social</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Error messages -->
+    <string name="error_name">Please enter the event name</string>
+    <string name="error_date_empty">Please enter the event date</string>
+    <string name="error_date_format">Date must be a real date in the format dd/mm/yyyy</string>
+    <string name="error_location">Please enter the event location</string>
+    <string name="error_organiser">Please enter the event organiser</string>
+    <string name="error_type">Please choose an event type</string>
+    <string name="error_form">Please fix the highlighted fields</string>
+</resources>

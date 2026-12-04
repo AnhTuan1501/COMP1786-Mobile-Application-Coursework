@@ -1,0 +1,31 @@
+# Android / Gradle
+build/
+.gradle/
+.cxx/
+.externalNativeBuild/
+captures/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+.kotlin/
+
+# .NET / MAUI
+bin/
+obj/
+*.user
+*.suo
+
+# IDEs
+.idea/
+.vs/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#00796B</color>
+    <color name="brand_dark">#004D40</color>
+    <color name="brand_light">#B2DFDB</color>
+    <color name="screen_background">#F3F6F6</color>
+    <color name="text_secondary">#5F6B6B</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- BMI category colours -->
+    <color name="bmi_underweight">#1E88E5</color>
+    <color name="bmi_normal">#43A047</color>
+    <color name="bmi_overweight">#FB8C00</color>
+    <color name="bmi_obese">#E53935</color>
+</resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Shows whether the cloud copy is up to date -->
+        <TextView
+            android:id="@+id/syncText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/brand_light"
+            android:drawablePadding="8dp"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="6dp"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="6dp"
+            android:textColor="@color/brand_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/countText"
+            style="@style/LabelText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="@dimen/item_spacing"
+            android:paddingEnd="@dimen/screen_padding" />
+
+        <TextView
+            android:id="@+id/hintText"
+            style="@style/HintText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingEnd="@dimen/screen_padding"
+            android:text="@string/list_hint" />
+
+        <ListView
+            android:id="@+id/eventList"
+            style="@style/CardList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+
+    <!-- Shown by the ListView when there are no events -->
+    <TextView
+        android:id="@+id/emptyText"
+        style="@style/EmptyText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/empty_list" />
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/addButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/screen_padding"
+        android:text="@string/add_event"
+        android:textColor="@color/white"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/white" />
+</FrameLayout>

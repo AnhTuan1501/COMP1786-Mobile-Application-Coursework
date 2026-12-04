@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#00796B</color>
+    <color name="brand_dark">#004D40</color>
+    <color name="screen_background">#F3F6F6</color>
+    <color name="text_secondary">#5F6B6B</color>
+    <color name="error_red">#B00020</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- One colour for each event type -->
+    <color name="type_conference">#3949AB</color>
+    <color name="type_workshop">#00897B</color>
+    <color name="type_seminar">#8E24AA</color>
+    <color name="type_social">#F4511E</color>
+    <color name="type_other">#757575</color>
+</resources>

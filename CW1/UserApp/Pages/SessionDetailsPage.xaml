@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:UserApp.Models"
+             x:Class="UserApp.Pages.SessionDetailsPage"
+             x:DataType="models:Session"
+             Title="Session Details">
+
+    <ScrollView>
+        <Border Style="{StaticResource CardBorder}" Margin="16" VerticalOptions="Start">
+            <VerticalStackLayout Spacing="8">
+                <Label x:Name="eventLabel" Style="{StaticResource DetailLabel}" FontSize="12" />
+                <Label Text="{Binding Name}" Style="{StaticResource TitleLabel}" FontSize="22" />
+                <HorizontalStackLayout Spacing="6">
+                    <Border Style="{StaticResource ChipBorder}">
+                        <Label Text="{Binding Time}" Style="{StaticResource ChipLabel}" />
+                    </Border>
+                    <Border Style="{StaticResource ChipBorder}">
+                        <Label Text="{Binding Type}" Style="{StaticResource ChipLabel}" />
+                    </Border>
+                </HorizontalStackLayout>
+                <Label x:Name="speakerLabel" Style="{StaticResource DetailLabel}" />
+                <Label x:Name="roomLabel" Style="{StaticResource DetailLabel}" />
+                <Label x:Name="descriptionLabel" Style="{StaticResource DetailLabel}" />
+                <Label Text="{Binding Id, StringFormat='Session ID: {0}'}" Style="{StaticResource DetailLabel}" FontSize="12" />
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UserApp.Pages.FavouritesPage"
+             Title="Favourites">
+
+    <Grid RowDefinitions="Auto,*">
+        <Label x:Name="messageLabel" Style="{StaticResource MessageLabel}" IsVisible="False" Margin="16,8" />
+
+        <CollectionView x:Name="favouritesList" Grid.Row="1"
+                        SelectionMode="Single"
+                        SelectionChanged="OnFavouriteSelected"
+                        ItemTemplate="{StaticResource EventCardTemplate}">
+            <CollectionView.Header>
+                <Label x:Name="countLabel" Style="{StaticResource SectionLabel}" />
+            </CollectionView.Header>
+            <CollectionView.EmptyView>
+                <Label Text="No favourite events yet.&#10;Open an event and tap &quot;Add to favourites&quot;."
+                       Style="{StaticResource MessageLabel}" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UserApp.Pages.EventsPage"
+             Title="Events">
+
+    <!-- Creative feature: open a session from a QR code image made by the admin app -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Scan QR" Clicked="OnScanQrClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Shown when the events could not be loaded (e.g. no internet) -->
+        <VerticalStackLayout x:Name="errorPanel" IsVisible="False" Padding="16" Spacing="8">
+            <Label x:Name="errorLabel" Style="{StaticResource MessageLabel}" Margin="0" />
+            <Button Text="Try again" Clicked="OnRetryClicked" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Pull down to refresh the list from the cloud -->
+        <RefreshView x:Name="refreshView" Grid.Row="1" Refreshing="OnRefreshing">
+            <CollectionView x:Name="eventsList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnEventSelected"
+                            ItemTemplate="{StaticResource EventCardTemplate}">
+                <CollectionView.Header>
+                    <Label x:Name="countLabel" Style="{StaticResource SectionLabel}" />
+                </CollectionView.Header>
+                <CollectionView.EmptyView>
+                    <Label x:Name="emptyLabel" Text="Loading events…" Style="{StaticResource MessageLabel}" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

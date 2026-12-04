@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:UserApp.Models"
+             x:Class="UserApp.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- One event card, shared by the Events, Search and Favourites pages -->
+            <DataTemplate x:Key="EventCardTemplate" x:DataType="models:Event">
+                <Border Style="{StaticResource CardBorder}">
+                    <Border.Triggers>
+                        <!-- A favourite whose event was removed from the cloud is shown faded -->
+                        <DataTrigger TargetType="Border" Binding="{Binding IsAvailable}" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Name}" Style="{StaticResource TitleLabel}" />
+                            <Label Text="{Binding Date, StringFormat='Date: {0}'}" Style="{StaticResource DetailLabel}" />
+                            <Label Text="{Binding Organiser, StringFormat='Organiser: {0}'}" Style="{StaticResource DetailLabel}" />
+                            <HorizontalStackLayout Spacing="6" Margin="0,4,0,0" IsVisible="{Binding IsAvailable}">
+                                <Border Style="{StaticResource ChipBorder}">
+                                    <Label Text="{Binding Type}" Style="{StaticResource ChipLabel}" />
+                                </Border>
+                                <Border Style="{StaticResource ChipBorder}">
+                                    <Label Text="{Binding Status}" Style="{StaticResource ChipLabel}" />
+                                </Border>
+                                <Border Style="{StaticResource ChipBorder}">
+                                    <Label Text="{Binding SessionCountText}" Style="{StaticResource ChipLabel}" />
+                                </Border>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding FavouriteIcon}" Style="{StaticResource StarLabel}" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

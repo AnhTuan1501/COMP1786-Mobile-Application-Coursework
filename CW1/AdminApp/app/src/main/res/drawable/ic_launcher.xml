@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple app icon: a green circle with a white calendar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/brand"
+        android:pathData="M24,2a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M13,15h22v20h-22z" />
+    <path
+        android:fillColor="@color/brand"
+        android:pathData="M13,15h22v5h-22zM16,23h4v4h-4zM22,23h4v4h-4zM28,23h4v4h-4zM16,29h4v4h-4zM22,29h4v4h-4z" />
+</vector>

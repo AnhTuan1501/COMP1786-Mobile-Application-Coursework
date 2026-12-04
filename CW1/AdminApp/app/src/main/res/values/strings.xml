@@ -1,0 +1,176 @@
+<resources>
+    <string name="app_name">Conference Admin</string>
+
+    <!-- Screen titles -->
+    <string name="add_event_title">Add Event</string>
+    <string name="edit_event_title">Edit Event</string>
+    <string name="event_details_title">Event Details</string>
+    <string name="add_session_title">Add Session</string>
+    <string name="edit_session_title">Edit Session</string>
+    <string name="search_title">Search Events</string>
+
+    <!-- Menu -->
+    <string name="menu_search">Search</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_upload">Upload to cloud</string>
+    <string name="menu_export">Export schedule</string>
+
+    <!-- QR code (creative feature) -->
+    <string name="qr_button">Show QR code</string>
+    <string name="qr_description">QR code of the session</string>
+    <string name="qr_hint">Attendees can scan or import this code in the Conference Events app to open the session.</string>
+    <string name="qr_share">Share</string>
+    <string name="qr_save">Save</string>
+    <string name="close">Close</string>
+    <string name="qr_share_title">Share QR code</string>
+    <string name="qr_saved">QR code saved to Pictures/ConferenceAdmin</string>
+    <string name="qr_error">Could not create the QR code: %1$s</string>
+    <string name="no_share_app">No app on this phone can share this</string>
+
+    <!-- Schedule export (creative feature) -->
+    <string name="export_title">Share schedule</string>
+    <string name="export_subject">Schedule: %1$s</string>
+    <string name="export_no_sessions">This event has no sessions yet, so there is no schedule to export.</string>
+    <string name="export_saved">Schedule saved as %1$s</string>
+    <string name="export_failed">Could not export the schedule: %1$s</string>
+
+    <!-- Cloud upload / sync -->
+    <string name="uploading">Uploading events and sessions to the cloud…</string>
+    <string name="upload_success">Uploaded %1$d event(s) and %2$d session(s). The cloud now matches this phone.</string>
+    <string name="upload_failed">Upload failed: %1$s</string>
+    <string name="upload_offline">No internet connection. Please connect to Wi-Fi or mobile data and try again. Your data is safe on this phone.</string>
+    <string name="upload_slow">The upload is taking longer than expected. It will finish automatically when the connection is back.</string>
+    <string name="upload_title">Cloud upload</string>
+    <string name="ok">OK</string>
+    <string name="sync_never">Not uploaded to the cloud yet</string>
+    <string name="sync_pending">Local changes are waiting to be uploaded</string>
+    <string name="sync_syncing">Syncing local changes with the cloud…</string>
+    <string name="sync_done">Cloud up to date · last upload %1$s</string>
+
+    <!-- Event list -->
+    <string name="add_event">Add Event</string>
+    <string name="empty_list">No events yet.\nTap \"Add Event\" to create your first event.</string>
+    <string name="event_count">Total events: %1$d</string>
+    <string name="list_hint">Tap an event to see its details and sessions.</string>
+    <plurals name="session_count">
+        <item quantity="one">%1$d session</item>
+        <item quantity="other">%1$d sessions</item>
+    </plurals>
+
+    <!-- Event fields (used on cards, details and confirmation) -->
+    <string name="field_date">Date: %1$s</string>
+    <string name="field_location">Location: %1$s</string>
+    <string name="field_organiser">Organiser: %1$s</string>
+    <string name="field_type">Type: %1$s</string>
+    <string name="field_status">Status: %1$s</string>
+    <string name="field_description">Description: %1$s</string>
+    <string name="field_email">Contact email: %1$s</string>
+    <string name="field_phone">Contact phone: %1$s</string>
+    <string name="not_provided">Not provided</string>
+
+    <!-- Event form -->
+    <string name="hint_name">Event name *</string>
+    <string name="hint_date">Event date (dd/mm/yyyy) *</string>
+    <string name="hint_location">Location *</string>
+    <string name="hint_organiser">Organiser *</string>
+    <string name="hint_description">Description (optional)</string>
+    <string name="hint_email">Contact email (optional)</string>
+    <string name="hint_phone">Contact phone (optional)</string>
+    <string name="label_type">Event type *</string>
+    <string name="label_status">Event status</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="required_note">* required field</string>
+    <string name="button_continue">Continue</string>
+
+    <string-array name="event_types">
+        <item>Choose a type…</item>
+        <item>Conference</item>
+        <item>Workshop</item>
+        <item>Seminar</item>
+        <item>Social</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="event_statuses">
+        <item>Upcoming</item>
+        <item>Completed</item>
+        <item>Cancelled</item>
+    </string-array>
+
+    <!-- Confirmation -->
+    <string name="confirm_title">Please check the details</string>
+    <string name="confirm">Confirm</string>
+    <string name="edit">Edit</string>
+    <string name="event_added">Event saved</string>
+    <string name="event_updated">Event updated</string>
+    <string name="event_deleted">Event and its sessions deleted</string>
+
+    <!-- Delete -->
+    <string name="delete_event_title">Delete this event?</string>
+    <string name="delete_event_message">\"%1$s\" and its %2$d session(s) will be removed permanently.</string>
+    <string name="delete_session_title">Delete this session?</string>
+    <string name="delete_session_message">\"%1$s\" will be removed permanently.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Event errors -->
+    <string name="error_name">Please enter the event name</string>
+    <string name="error_date_empty">Please enter the event date</string>
+    <string name="error_date_format">Date must be a real date in the format dd/mm/yyyy</string>
+    <string name="error_location">Please enter the event location</string>
+    <string name="error_organiser">Please enter the event organiser</string>
+    <string name="error_type">Please choose an event type</string>
+    <string name="error_email">Please enter a valid email, e.g. name@example.com</string>
+    <string name="error_phone">Phone must have 8–15 digits (spaces and a leading + are allowed)</string>
+    <string name="error_duplicate">An event with this name already exists on this date</string>
+    <string name="error_form">Please fix the highlighted fields</string>
+    <string name="error_database">Could not save to the database. Please try again.</string>
+    <string name="error_not_found">This item no longer exists</string>
+
+    <!-- Event details / sessions -->
+    <string name="sessions_header">Sessions (%1$d)</string>
+    <string name="add_session">Add Session</string>
+    <string name="search_sessions_hint">Search sessions by name or description</string>
+    <string name="no_sessions">No sessions yet. Tap \"Add Session\" to create one.</string>
+    <string name="no_matching_sessions">No sessions match your search.</string>
+
+    <!-- Session form -->
+    <string name="session_id_label">Session ID</string>
+    <string name="session_id_new">Generated automatically when saved</string>
+    <string name="hint_session_name">Session name *</string>
+    <string name="hint_time">Time (HH:mm) *</string>
+    <string name="hint_speaker">Speaker (optional)</string>
+    <string name="hint_room">Room (optional)</string>
+    <string name="hint_session_description">Description (optional)</string>
+    <string name="label_session_type">Session type</string>
+    <string name="pick_time">Pick a time</string>
+    <string name="button_save">Save</string>
+    <string name="delete_session">Delete session</string>
+    <string name="session_saved">Session saved</string>
+    <string name="session_deleted">Session deleted</string>
+    <string name="error_session_name">Please enter the session name</string>
+    <string name="error_time">Please choose the session time</string>
+    <string name="session_meta">%1$s · %2$s</string>
+    <string name="no_speaker">No speaker</string>
+    <string name="no_room">No room</string>
+
+    <string-array name="session_types">
+        <item>Workshop</item>
+        <item>Presentation</item>
+        <item>Panel Discussion</item>
+        <item>Networking</item>
+        <item>Keynote</item>
+        <item>Others</item>
+    </string-array>
+
+    <!-- Search -->
+    <string name="hint_search_text">Name or description</string>
+    <string name="advanced_search">Advanced search</string>
+    <string name="hint_search_date">Date (dd/mm/yyyy)</string>
+    <string name="hint_search_organiser">Organiser</string>
+    <string name="clear">Clear</string>
+    <string name="search_start">Type a name or description, or use the advanced options.</string>
+    <string name="search_results">%1$d matching event(s)</string>
+    <string name="search_none">No matching events</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UserApp.Pages.SearchPage"
+             Title="Search">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Search by (part of) the event name; results update while typing -->
+        <SearchBar x:Name="nameSearchBar"
+                   Placeholder="Search by event name"
+                   TextChanged="OnSearchChanged"
+                   Margin="8,8,8,0" />
+
+        <!-- Optional date filter -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Padding="16,0" ColumnSpacing="8">
+            <CheckBox x:Name="dateCheckBox" CheckedChanged="OnDateFilterChanged" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="Only events on this date" VerticalOptions="Center"
+                   Style="{StaticResource DetailLabel}" />
+            <DatePicker x:Name="datePicker" Grid.Column="2" Format="dd/MM/yyyy"
+                        DateSelected="OnDateSelected" VerticalOptions="Center" />
+        </Grid>
+
+        <CollectionView x:Name="resultsList" Grid.Row="2"
+                        SelectionMode="Single"
+                        SelectionChanged="OnEventSelected"
+                        ItemTemplate="{StaticResource EventCardTemplate}">
+            <CollectionView.Header>
+                <Label x:Name="resultLabel" Style="{StaticResource SectionLabel}" />
+            </CollectionView.Header>
+            <CollectionView.EmptyView>
+                <Label x:Name="emptyLabel" Text="No events found" Style="{StaticResource MessageLabel}" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

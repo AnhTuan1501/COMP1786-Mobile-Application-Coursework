@@ -1,0 +1,50 @@
+{
+  "rules": {
+    // Everything is closed unless a rule below opens it
+    ".read": false,
+    ".write": false,
+
+    "events": {
+      // Attendees (user app) may read events without signing in
+      ".read": true,
+      // Only the signed-in admin app may change them
+      ".write": "auth != null",
+      "$eventId": {
+        ".validate": "$eventId.matches(/^E-[0-9]{4,}$/) && newData.hasChildren(['id', 'name', 'date', 'location', 'organiser', 'type', 'status'])",
+        "id": { ".validate": "newData.val() === $eventId" },
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "date": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{2}\\/[0-9]{2}\\/[0-9]{4}$/)" },
+        "location": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "organiser": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "type": { ".validate": "newData.isString() && newData.val().matches(/^(Conference|Workshop|Seminar|Social|Other)$/)" },
+        "status": { ".validate": "newData.isString() && newData.val().matches(/^(Upcoming|Completed|Cancelled)$/)" },
+        "description": { ".validate": "newData.isString() && newData.val().length <= 500" },
+        "contactEmail": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "contactPhone": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "sessionCount": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+      }
+    },
+
+    "sessions": {
+      ".read": true,
+      ".write": "auth != null",
+      "$sessionId": {
+        ".validate": "$sessionId.matches(/^S-[0-9]{4,}$/) && newData.hasChildren(['id', 'eventId', 'name', 'time', 'type'])",
+        "id": { ".validate": "newData.val() === $sessionId" },
+        "eventId": { ".validate": "newData.isString() && newData.val().matches(/^E-[0-9]{4,}$/)" },
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "time": { ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)" },
+        "speaker": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "room": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "type": { ".validate": "newData.isString() && newData.val().matches(/^(Workshop|Presentation|Panel Discussion|Networking|Keynote|Others)$/)" },
+        "description": { ".validate": "newData.isString() && newData.val().length <= 500" }
+      }
+    },
+
+    "info": {
+      ".read": true,
+      ".write": "auth != null",
+      "lastUpload": { ".validate": "newData.isNumber()" }
+    }
+  }
+}
