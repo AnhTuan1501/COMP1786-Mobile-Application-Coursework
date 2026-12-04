@@ -2,10 +2,6 @@ package com.coursework.conferenceadmin.domain.model;
 
 import java.util.Locale;
 
-/**
- * A session (talk, workshop, ...) that belongs to one event.
- * Speaker, room and description are optional and may be empty strings.
- */
 public class Session {
 
     private long id;
@@ -33,7 +29,6 @@ public class Session {
         return id;
     }
 
-    /** The Session ID shown to the user and used as the Firebase key, e.g. S-0007. */
     public String getCloudId() {
         return formatCloudId(id);
     }

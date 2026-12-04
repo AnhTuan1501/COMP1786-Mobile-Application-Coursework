@@ -24,10 +24,6 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 
-/**
- * Search events by name/description (partial match), with advanced options for date and organiser.
- * Results update while the user types; tapping a result opens the event details.
- */
 public class SearchActivity extends AppCompatActivity {
 
     private DatabaseHelper database;
@@ -64,7 +60,6 @@ public class SearchActivity extends AppCompatActivity {
         adapter = new EventAdapter(this, results);
         resultList.setAdapter(adapter);
 
-        // Any change in any search box runs the search again
         TextWatcher searchWatcher = new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {

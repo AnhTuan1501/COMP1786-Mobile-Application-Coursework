@@ -20,10 +20,6 @@ import com.coursework.conferenceadmin.utils.FormUtils;
 import com.coursework.conferenceadmin.utils.ValidationUtils;
 import com.google.android.material.textfield.TextInputLayout;
 
-/**
- * Form for adding a new event or editing an existing one.
- * Flow: Continue -> validate -> check duplicate -> confirmation dialog -> (Edit | Confirm -> save).
- */
 public class EventFormActivity extends AppCompatActivity {
 
     public static final String EXTRA_EVENT_ID = "event_id";
@@ -143,7 +139,6 @@ public class EventFormActivity extends AppCompatActivity {
         FormUtils.selectSpinnerValue(this, statusSpinner, R.array.event_statuses, event.getStatus());
     }
 
-    /** Shows an error on a required field if it is empty. Returns true if the field is filled in. */
     private boolean checkRequired(TextInputLayout layout, String value, int errorId) {
         if (value.isEmpty()) {
             layout.setError(getString(errorId));
@@ -183,7 +178,6 @@ public class EventFormActivity extends AppCompatActivity {
             typeError.setVisibility(View.GONE);
         }
 
-        // Optional fields: only checked when something was entered
         if (!email.isEmpty() && !ValidationUtils.isValidEmail(email)) {
             emailLayout.setError(getString(R.string.error_email));
             valid = false;
@@ -202,7 +196,6 @@ public class EventFormActivity extends AppCompatActivity {
             return;
         }
 
-        // No two events may have the same name and date
         if (database.isDuplicateEvent(name, date, eventId)) {
             nameLayout.setError(getString(R.string.error_duplicate));
             dateLayout.setError(getString(R.string.error_duplicate));
@@ -216,7 +209,6 @@ public class EventFormActivity extends AppCompatActivity {
         showConfirmation(event);
     }
 
-    /** Shows all entered details so the user can check them before saving. */
     private void showConfirmation(final Event event) {
         String details = getString(R.string.field_date, event.getDate()) + "\n"
                 + getString(R.string.field_location, event.getLocation()) + "\n"

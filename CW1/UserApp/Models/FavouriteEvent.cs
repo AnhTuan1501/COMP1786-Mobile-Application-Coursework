@@ -2,11 +2,7 @@ using SQLite;
 
 namespace UserApp.Models;
 
-/// <summary>
-/// One row of the local favourites table (SQLite on the phone).
-/// The name and date are kept as well, so the favourites list can still show
-/// something sensible if the event is later removed from the cloud.
-/// </summary>
+// Name and date are kept so the favourite still shows if the event is removed from the cloud
 public class FavouriteEvent
 {
     [PrimaryKey]

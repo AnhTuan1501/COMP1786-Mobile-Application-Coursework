@@ -15,9 +15,6 @@ import com.coursework.conferenceadmin.domain.model.Event;
 
 import java.util.List;
 
-/**
- * Shows events as cards (item_event.xml). Used by the event list and the search screen.
- */
 public class EventAdapter extends ArrayAdapter<Event> {
 
     public EventAdapter(Context context, List<Event> events) {
@@ -57,7 +54,6 @@ public class EventAdapter extends ArrayAdapter<Event> {
         label.setBackgroundColor(ContextCompat.getColor(getContext(), colourId));
     }
 
-    /** Colour resource for an event type (also used by EventDetailsActivity). */
     public static int getTypeColour(String type) {
         if (type.equals("Conference")) {
             return R.color.type_conference;
@@ -72,7 +68,6 @@ public class EventAdapter extends ArrayAdapter<Event> {
         }
     }
 
-    /** Colour resource for an event status (also used by EventDetailsActivity). */
     public static int getStatusColour(String status) {
         if (status.equals("Completed")) {
             return R.color.status_completed;

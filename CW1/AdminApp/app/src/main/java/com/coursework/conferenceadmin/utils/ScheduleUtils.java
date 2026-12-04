@@ -5,20 +5,9 @@ import com.coursework.conferenceadmin.domain.model.Session;
 
 import java.util.List;
 
-/**
- * Builds a plain-text schedule for an event, ready to share or save.
- * Plain Java only, so it can be unit tested.
- *
- * Example:
- *   Mobile Dev Summit
- *   15/03/2027 · Greenwich Campus · Organiser: Dr Smith
- *
- *   09:00 — Keynote — Opening Keynote — Main Hall
- *   10:30 — Workshop — Compose Workshop — Lab 2
- */
 public class ScheduleUtils {
 
-    /** The sessions must already be sorted by time (the database returns them that way). */
+    // Sessions must already be sorted by time
     public static String buildSchedule(Event event, List<Session> sessions) {
         StringBuilder text = new StringBuilder();
         text.append(event.getName()).append("\n");

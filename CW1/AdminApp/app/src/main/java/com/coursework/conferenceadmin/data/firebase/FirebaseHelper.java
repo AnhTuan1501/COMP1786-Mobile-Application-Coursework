@@ -18,29 +18,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Uploads the local SQLite data to the Firebase Realtime Database.
- *
- * Cloud structure:
- *   events/E-0001   = { id, name, date, ..., sessionCount }
- *   sessions/S-0001 = { id, eventId: "E-0001", name, time, ... }
- *   info/lastUpload = server time of the last upload
- *
- * The local database is the "source of truth": every upload replaces the whole events and
- * sessions nodes with the local data, so edited items are updated and deleted items
- * disappear from the cloud as well.
- */
+// Each upload replaces the whole events/sessions nodes, so deleted items disappear from the cloud too
 public class FirebaseHelper {
 
-    /** Lets the screen know how the upload ended. Called on the main (UI) thread. */
     public interface UploadListener {
         void onUploadFinished(boolean success, int eventCount, int sessionCount, String errorMessage);
     }
 
-    /**
-     * The database rules only accept writes from a signed-in app (see database.rules.json),
-     * so sign in anonymously first (once per installation), then upload.
-     */
+    // Database rules only accept signed-in writes, so sign in anonymously first
     public static void uploadAll(final Context context, final UploadListener listener) {
         FirebaseAuth auth = FirebaseAuth.getInstance();
         if (auth.getCurrentUser() != null) {
@@ -90,7 +75,6 @@ public class FirebaseHelper {
                 root.updateChildren(updates, new DatabaseReference.CompletionListener() {
                     @Override
                     public void onComplete(DatabaseError error, DatabaseReference ref) {
-                        // Firebase calls this on the main thread
                         if (error == null) {
                             listener.onUploadFinished(true, events.size(), sessions.size(), null);
                         } else {

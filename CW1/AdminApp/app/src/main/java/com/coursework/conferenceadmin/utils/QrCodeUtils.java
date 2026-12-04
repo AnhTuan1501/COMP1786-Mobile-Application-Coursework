@@ -20,14 +20,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/**
- * Creates, shares and saves QR code images.
- * The QR image is drawn with the ZXing "core" library (https://github.com/zxing/zxing),
- * which only turns text into a grid of black and white squares (a BitMatrix).
- */
+// QR images are drawn with the ZXing core library (https://github.com/zxing/zxing)
 public class QrCodeUtils {
 
-    /** Makes a square QR code image that contains the given text (here: the Session ID). */
     public static Bitmap createQrBitmap(String text, int size) throws WriterException {
         BitMatrix matrix = new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size);
         Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
@@ -39,10 +34,6 @@ public class QrCodeUtils {
         return bitmap;
     }
 
-    /**
-     * Writes the image to the app's cache folder and returns a content:// Uri that other apps
-     * may read (through the FileProvider declared in AndroidManifest.xml), for sharing.
-     */
     public static Uri saveForSharing(Context context, Bitmap bitmap, String fileName) throws IOException {
         File folder = new File(context.getCacheDir(), "shared");
         if (!folder.exists() && !folder.mkdirs()) {
@@ -58,10 +49,7 @@ public class QrCodeUtils {
         return FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", file);
     }
 
-    /**
-     * Saves the image in the phone's Pictures/ConferenceAdmin folder so it appears in the gallery.
-     * Uses MediaStore, which needs no storage permission on Android 10 and newer.
-     */
+    // MediaStore needs no storage permission on Android 10 and newer
     public static void saveToGallery(Context context, Bitmap bitmap, String fileName) throws IOException {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             throw new IOException("Saving to the gallery needs Android 10 or newer. Please use Share instead.");

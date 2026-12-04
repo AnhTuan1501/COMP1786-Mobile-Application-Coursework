@@ -12,9 +12,6 @@ import androidx.core.content.ContextCompat;
 
 import java.util.List;
 
-/**
- * Shows each Event in the ListView using the item_event.xml card.
- */
 public class EventAdapter extends ArrayAdapter<Event> {
 
     public EventAdapter(Context context, List<Event> events) {
@@ -47,7 +44,6 @@ public class EventAdapter extends ArrayAdapter<Event> {
         return convertView;
     }
 
-    // Each event type has its own colour so the list is easy to scan
     private int getTypeColour(String type) {
         if (type.equals("Conference")) {
             return R.color.type_conference;

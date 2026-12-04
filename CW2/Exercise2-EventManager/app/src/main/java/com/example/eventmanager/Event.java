@@ -2,10 +2,7 @@ package com.example.eventmanager;
 
 import java.io.Serializable;
 
-/**
- * One event entered by the user.
- * Serializable so it can be passed from AddEventActivity back to MainActivity in an Intent.
- */
+// Serializable so it can be passed back to MainActivity in an Intent
 public class Event implements Serializable {
 
     private String name;

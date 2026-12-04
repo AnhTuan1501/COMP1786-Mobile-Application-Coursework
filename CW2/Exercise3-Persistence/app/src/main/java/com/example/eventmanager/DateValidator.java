@@ -4,9 +4,6 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
 
-/**
- * Checks that a date typed by the user is a real date in the format dd/MM/yyyy.
- */
 public class DateValidator {
 
     public static final String DATE_FORMAT = "dd/MM/yyyy";

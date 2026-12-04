@@ -117,7 +117,6 @@ public class MainActivity extends AppCompatActivity {
         String[] weightUnits = getResources().getStringArray(R.array.weight_units);
         String[] heightUnits = getResources().getStringArray(R.array.height_units);
 
-        // Read and check the weight
         double weight = readNumber(weightInput, weightLayout, R.string.error_empty_weight);
         boolean weightOk = weight > 0;
         if (weightOk && !BmiCalculator.isWeightInRange(weight, weightUnit)) {
@@ -128,7 +127,6 @@ public class MainActivity extends AppCompatActivity {
             weightOk = false;
         }
 
-        // Read and check the height
         double height = readNumber(heightInput, heightLayout, R.string.error_empty_height);
         boolean heightOk = height > 0;
         if (heightOk && !BmiCalculator.isHeightInRange(height, heightUnit)) {
@@ -158,10 +156,6 @@ public class MainActivity extends AppCompatActivity {
         showResult(bmi);
     }
 
-    /**
-     * Reads a number from a text box.
-     * Returns -1 and shows an error if the box is empty or not a valid number.
-     */
     private double readNumber(EditText input, TextInputLayout layout, int emptyErrorId) {
         String text = input.getText().toString().trim();
         if (text.isEmpty()) {

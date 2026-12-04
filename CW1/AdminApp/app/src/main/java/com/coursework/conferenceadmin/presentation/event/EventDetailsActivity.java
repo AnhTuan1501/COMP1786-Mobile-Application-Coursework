@@ -34,9 +34,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
-/**
- * Shows all details of one event and the list of its sessions (with a session search box).
- */
 public class EventDetailsActivity extends AppCompatActivity {
 
     public static final String EXTRA_EVENT_ID = "event_id";
@@ -88,7 +85,6 @@ public class EventDetailsActivity extends AppCompatActivity {
             }
         });
 
-        // Filter the sessions while the user types
         sessionSearchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -110,7 +106,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         super.onResume();
         event = database.getEvent(eventId);
         if (event == null) {
-            // e.g. the event was deleted
             finish();
             return;
         }
@@ -212,12 +207,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         return true;
     }
 
-    // ------------------------------------------------- Schedule export (creative feature)
-
-    /**
-     * Builds a text schedule of all sessions (sorted by time), saves it as a .txt file in the
-     * app's files folder and opens the Android share sheet (email, messages, Drive, ...).
-     */
     private void exportSchedule() {
         ArrayList<Session> allSessions = database.getSessionsForEvent(eventId, "");
         if (allSessions.isEmpty()) {
@@ -226,7 +215,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         }
         String schedule = ScheduleUtils.buildSchedule(event, allSessions);
 
-        // Keep a copy on the phone
         String fileName = "schedule_" + event.getCloudId() + ".txt";
         try {
             FileOutputStream out = openFileOutput(fileName, MODE_PRIVATE);

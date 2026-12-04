@@ -3,10 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace UserApp.Models;
 
-/// <summary>
-/// An event as uploaded by the admin app to Firebase (events/E-0001).
-/// The property names match the JSON keys written by the admin app.
-/// </summary>
 public class Event
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
@@ -31,7 +27,6 @@ public class Event
 
     [JsonIgnore] public string SessionCountText => SessionCount == 1 ? "1 session" : SessionCount + " sessions";
 
-    /// <summary>The date as a DateTime (dd/MM/yyyy), or DateTime.MinValue if it cannot be read.</summary>
     [JsonIgnore]
     public DateTime DateValue
     {

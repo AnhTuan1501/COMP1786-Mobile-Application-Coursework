@@ -3,10 +3,6 @@ using UserApp.Services;
 
 namespace UserApp.Pages;
 
-/// <summary>
-/// Third tab: the user's favourite events. The favourite ids come from the local SQLite
-/// database; the event details come from Firebase.
-/// </summary>
 public partial class FavouritesPage : ContentPage
 {
     public FavouritesPage()
@@ -92,7 +88,6 @@ public partial class FavouritesPage : ContentPage
             return;
         }
 
-        // The event cannot be opened, so offer to remove it
         bool remove = await DisplayAlertAsync("Event not available",
             "\"" + selected.Name + "\" can't be shown right now. Remove it from your favourites?",
             "Remove", "Keep");

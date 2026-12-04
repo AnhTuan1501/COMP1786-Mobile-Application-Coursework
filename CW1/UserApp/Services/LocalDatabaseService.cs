@@ -3,15 +3,10 @@ using UserApp.Models;
 
 namespace UserApp.Services;
 
-/// <summary>
-/// Local SQLite database (sqlite-net) on the phone. It only stores the user's favourite events;
-/// the event data itself always comes from Firebase.
-/// </summary>
 public static class LocalDatabaseService
 {
     private static SQLiteAsyncConnection? connection;
 
-    // Opens the database the first time it is needed and creates the table if missing
     private static async Task<SQLiteAsyncConnection> GetConnectionAsync()
     {
         if (connection == null)
@@ -55,7 +50,7 @@ public static class LocalDatabaseService
         await db.DeleteAsync<FavouriteEvent>(eventId);
     }
 
-    /// <summary>Sets IsFavourite on each event, using one query instead of one per event.</summary>
+    // One query instead of one per event
     public static async Task MarkFavouritesAsync(List<Event> events)
     {
         List<FavouriteEvent> favourites = await GetFavouritesAsync();

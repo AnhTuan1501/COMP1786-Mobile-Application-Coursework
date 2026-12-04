@@ -14,17 +14,12 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-/**
- * Small helpers shared by several screens, so the same code is not repeated.
- */
 public class FormUtils {
 
-    /** Trimmed text of an EditText. */
     public static String getText(EditText input) {
         return input.getText().toString().trim();
     }
 
-    /** Fills a Spinner with the items of a string-array resource. */
     public static void setUpSpinner(Context context, Spinner spinner, int arrayId) {
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
                 context, arrayId, android.R.layout.simple_spinner_item);
@@ -32,7 +27,6 @@ public class FormUtils {
         spinner.setAdapter(adapter);
     }
 
-    /** Selects the row of the Spinner whose text equals value. */
     public static void selectSpinnerValue(Context context, Spinner spinner, int arrayId, String value) {
         String[] items = context.getResources().getStringArray(arrayId);
         for (int i = 0; i < items.length; i++) {
@@ -43,10 +37,6 @@ public class FormUtils {
         }
     }
 
-    /**
-     * Opens a DatePickerDialog and writes the chosen date into the EditText as dd/MM/yyyy.
-     * The picker starts on the date already in the box, or on today.
-     */
     public static void showDatePicker(Context context, final EditText dateInput) {
         Calendar calendar = Calendar.getInstance();
         String typed = getText(dateInput);
@@ -68,7 +58,6 @@ public class FormUtils {
         }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show();
     }
 
-    /** Opens a 24-hour TimePickerDialog and writes the chosen time into the EditText as HH:mm. */
     public static void showTimePicker(Context context, final EditText timeInput) {
         int hour = 9;
         int minute = 0;

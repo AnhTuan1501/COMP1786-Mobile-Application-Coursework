@@ -2,9 +2,6 @@ using UserApp.Models;
 
 namespace UserApp.Pages;
 
-/// <summary>
-/// Full details of one session.
-/// </summary>
 public partial class SessionDetailsPage : ContentPage
 {
     public SessionDetailsPage(Session session, string eventName)

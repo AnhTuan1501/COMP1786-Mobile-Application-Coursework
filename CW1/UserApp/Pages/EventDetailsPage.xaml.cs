@@ -3,10 +3,6 @@ using UserApp.Services;
 
 namespace UserApp.Pages;
 
-/// <summary>
-/// All details of one event, its sessions and the favourite button.
-/// The event is passed in from the previous page.
-/// </summary>
 public partial class EventDetailsPage : ContentPage
 {
     private readonly Event currentEvent;
@@ -17,7 +13,6 @@ public partial class EventDetailsPage : ContentPage
         currentEvent = ev;
         BindingContext = currentEvent;
 
-        // Optional fields show "Not provided" when empty
         descriptionLabel.Text = "Description: " + OrNotProvided(ev.Description);
         emailLabel.Text = "Contact email: " + OrNotProvided(ev.ContactEmail);
         phoneLabel.Text = "Contact phone: " + OrNotProvided(ev.ContactPhone);
@@ -73,7 +68,6 @@ public partial class EventDetailsPage : ContentPage
         UpdateFavouriteButton();
     }
 
-    // Creative feature: share the event's schedule as text
     private async void OnExportClicked(object? sender, EventArgs e)
     {
         try

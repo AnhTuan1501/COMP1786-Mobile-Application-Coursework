@@ -23,10 +23,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 
-/**
- * One form used for both adding a new event and editing an existing one.
- * If the Intent contains an event id the form is in edit mode.
- */
 public class EventFormActivity extends AppCompatActivity {
 
     public static final String EXTRA_EVENT_ID = "event_id";
@@ -74,7 +70,6 @@ public class EventFormActivity extends AppCompatActivity {
         setUpSpinner(typeSpinner, R.array.event_types);
         setUpSpinner(statusSpinner, R.array.event_statuses);
 
-        // Hide the type error as soon as a real type is chosen
         typeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -111,12 +106,10 @@ public class EventFormActivity extends AppCompatActivity {
 
         eventId = getIntent().getLongExtra(EXTRA_EVENT_ID, -1);
         if (eventId == -1) {
-            // Add mode
             setTitle(R.string.add_event_title);
             saveButton.setText(R.string.button_add);
             deleteButton.setVisibility(View.GONE);
         } else {
-            // Edit mode: load the saved event into the form
             setTitle(R.string.edit_event_title);
             saveButton.setText(R.string.button_save);
             deleteButton.setVisibility(View.VISIBLE);
@@ -143,7 +136,6 @@ public class EventFormActivity extends AppCompatActivity {
     private void loadEvent() {
         Event event = database.getEvent(eventId);
         if (event == null) {
-            // The event no longer exists (e.g. deleted), so just close the form
             finish();
             return;
         }
@@ -155,7 +147,6 @@ public class EventFormActivity extends AppCompatActivity {
         selectSpinnerValue(statusSpinner, R.array.event_statuses, event.getStatus());
     }
 
-    // Finds the text in the string array and selects that row in the spinner
     private void selectSpinnerValue(Spinner spinner, int arrayId, String value) {
         String[] items = getResources().getStringArray(arrayId);
         for (int i = 0; i < items.length; i++) {
@@ -169,7 +160,6 @@ public class EventFormActivity extends AppCompatActivity {
     private void showDatePicker() {
         Calendar calendar = Calendar.getInstance();
 
-        // Start the picker on the date already typed, if it is valid
         String typed = dateInput.getText().toString().trim();
         if (DateValidator.isValidDate(typed)) {
             try {
@@ -244,7 +234,6 @@ public class EventFormActivity extends AppCompatActivity {
             typeError.setVisibility(View.GONE);
         }
 
-        // Invalid data is never written to the database
         if (!valid) {
             Toast.makeText(this, R.string.error_form, Toast.LENGTH_SHORT).show();
             return;

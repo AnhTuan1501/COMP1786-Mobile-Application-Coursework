@@ -2,10 +2,6 @@ using System.Text.Json.Serialization;
 
 namespace UserApp.Models;
 
-/// <summary>
-/// A session as uploaded by the admin app to Firebase (sessions/S-0001).
-/// EventId links the session to its event (e.g. "E-0001").
-/// </summary>
 public class Session
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";

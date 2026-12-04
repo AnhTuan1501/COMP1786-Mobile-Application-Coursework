@@ -1,8 +1,5 @@
 package com.example.eventmanager;
 
-/**
- * One event stored in the database.
- */
 public class Event {
 
     private long id;

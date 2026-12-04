@@ -1,9 +1,5 @@
 package com.example.bmicalculator;
 
-/**
- * Holds the BMI maths so it is kept separate from the screen code.
- * All methods are static because this class does not need to store anything.
- */
 public class BmiCalculator {
 
     // Unit positions, these match the order of the arrays in strings.xml

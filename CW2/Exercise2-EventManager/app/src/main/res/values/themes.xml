@@ -1,5 +1,4 @@
 <resources>
-    <!-- Main app theme -->
     <style name="Theme.EventManager" parent="Theme.MaterialComponents.Light.DarkActionBar">
         <item name="colorPrimary">@color/brand</item>
         <item name="colorPrimaryVariant">@color/brand_dark</item>

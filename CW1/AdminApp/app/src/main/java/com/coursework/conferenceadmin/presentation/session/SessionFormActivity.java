@@ -29,10 +29,6 @@ import com.google.zxing.WriterException;
 
 import java.io.IOException;
 
-/**
- * Add, edit or delete one session of an event.
- * Add mode when EXTRA_SESSION_ID is -1, edit mode otherwise.
- */
 public class SessionFormActivity extends AppCompatActivity {
 
     public static final String EXTRA_EVENT_ID = "event_id";
@@ -93,7 +89,6 @@ public class SessionFormActivity extends AppCompatActivity {
         }
         eventNameText.setText(event.getName());
 
-        // Tapping the time box or the clock icon opens the time picker
         View.OnClickListener openTimePicker = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -197,9 +192,6 @@ public class SessionFormActivity extends AppCompatActivity {
         finish();
     }
 
-    // ------------------------------------------------------------- QR code (creative feature)
-
-    /** Shows a QR code that contains the Session ID (e.g. S-0003), with Share and Save buttons. */
     private void showQrCode() {
         final String qrText = Session.formatCloudId(sessionId);
         final Bitmap qrBitmap;

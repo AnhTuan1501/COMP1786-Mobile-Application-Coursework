@@ -3,13 +3,9 @@ using UserApp.Models;
 
 namespace UserApp.Services;
 
-/// <summary>
-/// Creative feature: exports an event's schedule as plain text (same format as the admin app),
-/// keeps a copy on the phone and opens the share sheet.
-/// </summary>
 public static class ExportService
 {
-    /// <summary>Sessions must already be sorted by time.</summary>
+    // Sessions must already be sorted by time
     public static string BuildSchedule(Event ev, List<Session> sessions)
     {
         StringBuilder text = new StringBuilder();
@@ -36,7 +32,6 @@ public static class ExportService
         return text.ToString();
     }
 
-    /// <summary>Saves the schedule as a .txt file and shares it. Returns the saved file name.</summary>
     public static async Task<string> ExportScheduleAsync(Event ev, List<Session> sessions)
     {
         string schedule = BuildSchedule(ev, sessions);

@@ -26,9 +26,6 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 
 import java.util.ArrayList;
 
-/**
- * Home screen: lists all events with their number of sessions.
- */
 public class EventListActivity extends AppCompatActivity {
 
     private DatabaseHelper database;
@@ -124,8 +121,6 @@ public class EventListActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // ------------------------------------------------------------ Cloud upload / sync
-
     private void updateSyncText() {
         long lastUpload = SyncStatus.getLastUploadTime(this);
         if (uploading) {
@@ -140,15 +135,10 @@ public class EventListActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Uploads all local events and sessions.
-     * silent = true is used for the automatic sync, which only updates the status line.
-     */
     private void startUpload(final boolean silent) {
         if (uploading) {
             return;
         }
-        // 1. Check the network first
         if (!NetworkUtils.isOnline(this)) {
             if (!silent) {
                 showMessage(getString(R.string.upload_offline));
@@ -166,8 +156,8 @@ public class EventListActivity extends AppCompatActivity {
                     .show();
         }
 
-        // 2. If Firebase cannot be reached, its callback only comes when the connection returns,
-        //    so don't keep the user waiting for ever
+        // If Firebase cannot be reached
+        // so don't keep the user waiting
         final Runnable timeout = new Runnable() {
             @Override
             public void run() {
@@ -179,7 +169,6 @@ public class EventListActivity extends AppCompatActivity {
         };
         handler.postDelayed(timeout, UPLOAD_TIMEOUT_MS);
 
-        // 3. Read SQLite and write to Firebase in the background
         FirebaseHelper.uploadAll(this, new FirebaseHelper.UploadListener() {
             @Override
             public void onUploadFinished(boolean success, int eventCount, int sessionCount, String errorMessage) {

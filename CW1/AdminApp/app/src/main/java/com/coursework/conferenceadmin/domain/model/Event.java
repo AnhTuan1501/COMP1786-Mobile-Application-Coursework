@@ -2,10 +2,6 @@ package com.coursework.conferenceadmin.domain.model;
 
 import java.util.Locale;
 
-/**
- * An event (conference, workshop, ...) created by the admin.
- * Description, contact email and contact phone are optional and may be empty strings.
- */
 public class Event {
 
     private long id;
@@ -41,7 +37,6 @@ public class Event {
         return id;
     }
 
-    /** The id used as the Firebase key, e.g. E-0003. */
     public String getCloudId() {
         return formatCloudId(id);
     }

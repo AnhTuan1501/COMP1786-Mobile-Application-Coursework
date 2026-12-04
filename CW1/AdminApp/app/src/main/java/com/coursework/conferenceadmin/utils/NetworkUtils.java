@@ -5,9 +5,6 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 
-/**
- * Checks whether the phone is connected to a network that can reach the internet.
- */
 public class NetworkUtils {
 
     public static boolean isOnline(Context context) {
@@ -18,7 +15,7 @@ public class NetworkUtils {
         }
         Network network = manager.getActiveNetwork();
         if (network == null) {
-            return false; // e.g. airplane mode or Wi-Fi and mobile data both off
+            return false;
         }
         NetworkCapabilities capabilities = manager.getNetworkCapabilities(network);
         return capabilities != null

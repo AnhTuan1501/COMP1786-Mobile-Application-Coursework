@@ -8,9 +8,6 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
 
-/**
- * Creates the SQLite database and does all the INSERT / SELECT / UPDATE / DELETE work.
- */
 public class EventDatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "events.db";
@@ -49,7 +46,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // Puts the event fields into ContentValues (used by both insert and update)
     private ContentValues toValues(Event event) {
         ContentValues values = new ContentValues();
         values.put(COLUMN_NAME, event.getName());
@@ -61,7 +57,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         return values;
     }
 
-    /** INSERT a new event. Returns the new id, or -1 if it failed. */
     public long addEvent(Event event) {
         SQLiteDatabase db = getWritableDatabase();
         long id = db.insert(TABLE_EVENTS, null, toValues(event));
@@ -69,7 +64,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         return id;
     }
 
-    /** SELECT all events, oldest first. */
     public ArrayList<Event> getAllEvents() {
         ArrayList<Event> events = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
@@ -84,7 +78,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         return events;
     }
 
-    /** SELECT one event by id. Returns null if it does not exist. */
     public Event getEvent(long id) {
         Event event = null;
         SQLiteDatabase db = getReadableDatabase();
@@ -100,7 +93,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         return event;
     }
 
-    /** UPDATE an existing event (found by its id). Returns the number of rows changed. */
     public int updateEvent(Event event) {
         SQLiteDatabase db = getWritableDatabase();
         int rows = db.update(TABLE_EVENTS, toValues(event), COLUMN_ID + " = ?",
@@ -109,7 +101,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    /** DELETE an event by id. Returns the number of rows deleted. */
     public int deleteEvent(long id) {
         SQLiteDatabase db = getWritableDatabase();
         int rows = db.delete(TABLE_EVENTS, COLUMN_ID + " = ?", new String[]{String.valueOf(id)});
@@ -117,7 +108,6 @@ public class EventDatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    // Turns the current cursor row into an Event object
     private Event readEvent(Cursor cursor) {
         return new Event(
                 cursor.getLong(cursor.getColumnIndexOrThrow(COLUMN_ID)),

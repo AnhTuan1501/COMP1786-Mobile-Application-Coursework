@@ -5,22 +5,15 @@ using ZXing.QrCode;
 
 namespace UserApp.Services;
 
-/// <summary>
-/// Creative feature: reads the Session ID from a QR code image made by the admin app.
-/// Decoding uses the ZXing.Net library (https://github.com/micjahn/ZXing.Net).
-/// The app is built for Android only, so Android's BitmapFactory is used to read the image pixels.
-/// </summary>
+// QR decoding uses the ZXing.Net library (https://github.com/micjahn/ZXing.Net)
 public static class QrService
 {
-    /// <summary>
-    /// Returns the text inside the QR code, or null if no QR code could be found in the image.
-    /// </summary>
     public static string? DecodeQrImage(Stream imageStream)
     {
         Android.Graphics.Bitmap? bitmap = Android.Graphics.BitmapFactory.DecodeStream(imageStream);
         if (bitmap == null)
         {
-            return null; // not an image
+            return null;
         }
 
         int width = bitmap.Width;
@@ -53,11 +46,10 @@ public static class QrService
         }
         catch (ReaderException)
         {
-            return null; // no QR code found
+            return null;
         }
     }
 
-    /// <summary>True for Session IDs made by the admin app, e.g. S-0003.</summary>
     public static bool IsSessionId(string text)
     {
         return Regex.IsMatch(text, @"^S-\d{4,}$");

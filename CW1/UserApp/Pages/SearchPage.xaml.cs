@@ -3,10 +3,6 @@ using UserApp.Services;
 
 namespace UserApp.Pages;
 
-/// <summary>
-/// Second tab: search events by name (partial, ignoring upper/lower case) and/or by date.
-/// The events are loaded once from Firebase and then filtered on the phone.
-/// </summary>
 public partial class SearchPage : ContentPage
 {
     private List<Event> allEvents = new List<Event>();
@@ -45,7 +41,6 @@ public partial class SearchPage : ContentPage
 
     private void OnDateSelected(object? sender, DateChangedEventArgs e)
     {
-        // Choosing a date switches the date filter on
         dateCheckBox.IsChecked = true;
         ApplyFilters();
     }

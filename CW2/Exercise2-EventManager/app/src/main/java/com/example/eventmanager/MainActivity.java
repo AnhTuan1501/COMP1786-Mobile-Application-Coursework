@@ -43,7 +43,6 @@ public class MainActivity extends AppCompatActivity {
         eventList.setEmptyView(emptyText);
         updateCount();
 
-        // Receives the new event back from AddEventActivity
         addEventLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 new ActivityResultCallback<ActivityResult>() {

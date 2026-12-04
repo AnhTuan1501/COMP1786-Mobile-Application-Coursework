@@ -3,9 +3,6 @@ using UserApp.Services;
 
 namespace UserApp.Pages;
 
-/// <summary>
-/// First tab: all events published by the admin app, loaded from Firebase.
-/// </summary>
 public partial class EventsPage : ContentPage
 {
     private bool loadedOnce = false;
@@ -56,10 +53,6 @@ public partial class EventsPage : ContentPage
         }
     }
 
-    /// <summary>
-    /// Lets the user choose a QR code image, reads the Session ID from it,
-    /// looks the session up in Firebase and opens its details.
-    /// </summary>
     private async void OnScanQrClicked(object? sender, EventArgs e)
     {
         FileResult? file;
@@ -78,7 +71,7 @@ public partial class EventsPage : ContentPage
         }
         if (file == null)
         {
-            return; // the user cancelled
+            return;
         }
 
         string? qrText;

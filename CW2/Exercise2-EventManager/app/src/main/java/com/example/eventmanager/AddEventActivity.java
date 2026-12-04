@@ -42,7 +42,6 @@ public class AddEventActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_event);
 
-        // Show the back arrow in the action bar
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
@@ -64,7 +63,6 @@ public class AddEventActivity extends AppCompatActivity {
         typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         typeSpinner.setAdapter(typeAdapter);
 
-        // Hide the type error as soon as a real type is chosen
         typeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -78,7 +76,6 @@ public class AddEventActivity extends AppCompatActivity {
             }
         });
 
-        // The calendar icon opens a date picker
         dateLayout.setEndIconOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -103,7 +100,6 @@ public class AddEventActivity extends AppCompatActivity {
     private void showDatePicker() {
         Calendar calendar = Calendar.getInstance();
 
-        // Start the picker on the date already typed, if it is valid
         String typed = dateInput.getText().toString().trim();
         if (DateValidator.isValidDate(typed)) {
             try {

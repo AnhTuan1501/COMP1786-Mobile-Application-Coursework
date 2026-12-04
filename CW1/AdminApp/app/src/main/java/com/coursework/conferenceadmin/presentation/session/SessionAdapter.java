@@ -14,9 +14,6 @@ import com.coursework.conferenceadmin.domain.model.Session;
 
 import java.util.List;
 
-/**
- * Shows the sessions of an event as cards (item_session.xml).
- */
 public class SessionAdapter extends ArrayAdapter<Session> {
 
     public SessionAdapter(Context context, List<Session> sessions) {

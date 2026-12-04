@@ -12,17 +12,11 @@ import com.coursework.conferenceadmin.utils.SyncStatus;
 
 import java.util.ArrayList;
 
-/**
- * The local SQLite database of the admin app.
- * Two tables: events and sessions. Each session belongs to one event (sessions.event_id),
- * and deleting an event deletes its sessions automatically (ON DELETE CASCADE).
- */
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "conference.db";
     private static final int DATABASE_VERSION = 1;
 
-    // Events table
     private static final String TABLE_EVENTS = "events";
     private static final String COL_ID = "id";
     private static final String COL_NAME = "name";
@@ -35,7 +29,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COL_EMAIL = "contact_email";
     private static final String COL_PHONE = "contact_phone";
 
-    // Sessions table (also uses COL_ID, COL_NAME, COL_TYPE, COL_DESCRIPTION)
     private static final String TABLE_SESSIONS = "sessions";
     private static final String COL_EVENT_ID = "event_id";
     private static final String COL_TIME = "time";
@@ -96,8 +89,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // ---------------------------------------------------------------- Events
-
     private ContentValues eventToValues(Event event) {
         ContentValues values = new ContentValues();
         values.put(COL_NAME, event.getName());
@@ -112,7 +103,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return values;
     }
 
-    /** INSERT a new event. Returns the new id, or -1 if it failed. */
     public long addEvent(Event event) {
         SQLiteDatabase db = getWritableDatabase();
         long id = db.insert(TABLE_EVENTS, null, eventToValues(event));
@@ -122,7 +112,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return id;
     }
 
-    /** UPDATE an existing event. Returns the number of rows changed. */
     public int updateEvent(Event event) {
         SQLiteDatabase db = getWritableDatabase();
         int rows = db.update(TABLE_EVENTS, eventToValues(event), COL_ID + " = ?",
@@ -133,7 +122,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    /** DELETE an event. Its sessions are removed by ON DELETE CASCADE. */
     public int deleteEvent(long eventId) {
         SQLiteDatabase db = getWritableDatabase();
         int rows = db.delete(TABLE_EVENTS, COL_ID + " = ?", new String[]{String.valueOf(eventId)});
@@ -143,7 +131,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    /** SELECT one event by id, or null if it does not exist. */
     public Event getEvent(long eventId) {
         ArrayList<Event> events = queryEvents(COL_ID + " = ?", new String[]{String.valueOf(eventId)});
         if (events.isEmpty()) {
@@ -152,15 +139,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return events.get(0);
     }
 
-    /** SELECT all events, ordered by name. */
     public ArrayList<Event> getAllEvents() {
         return queryEvents(null, null);
     }
 
-    /**
-     * True if another event already has the same name (ignoring upper/lower case) and date.
-     * When editing, pass the id of the event being edited so it is not compared with itself.
-     */
     public boolean isDuplicateEvent(String name, String date, long excludeId) {
         SQLiteDatabase db = getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_EVENTS
@@ -174,11 +156,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return count > 0;
     }
 
-    /**
-     * Search events. Every criterion is optional; empty ones are ignored.
-     * text matches part of the name or description, date must match exactly,
-     * organiser matches part of the organiser name.
-     */
     public ArrayList<Event> searchEvents(String text, String date, String organiser) {
         String where = "";
         ArrayList<String> args = new ArrayList<>();
@@ -210,7 +187,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return where + " AND " + condition;
     }
 
-    // Runs a SELECT on the events table and also counts the sessions of each event
     private ArrayList<Event> queryEvents(String where, String[] args) {
         ArrayList<Event> events = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
@@ -251,8 +227,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return value;
     }
 
-    // -------------------------------------------------------------- Sessions
-
     private ContentValues sessionToValues(Session session) {
         ContentValues values = new ContentValues();
         values.put(COL_EVENT_ID, session.getEventId());
@@ -265,7 +239,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return values;
     }
 
-    /** INSERT a new session. The id is generated by SQLite (AUTOINCREMENT). */
     public long addSession(Session session) {
         SQLiteDatabase db = getWritableDatabase();
         long id = db.insert(TABLE_SESSIONS, null, sessionToValues(session));
@@ -294,7 +267,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows;
     }
 
-    /** All sessions of all events (used for the cloud upload). */
     public ArrayList<Session> getAllSessions() {
         return querySessions(null, null);
     }
@@ -307,10 +279,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return sessions.get(0);
     }
 
-    /**
-     * Sessions of one event, ordered by time.
-     * If searchText is not empty, only sessions whose name or description contains it are returned.
-     */
     public ArrayList<Session> getSessionsForEvent(long eventId, String searchText) {
         if (searchText.isEmpty()) {
             return querySessions(COL_EVENT_ID + " = ?", new String[]{String.valueOf(eventId)});
