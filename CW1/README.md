@@ -95,7 +95,6 @@ Admin app paths are relative to `AdminApp/app/src/main/java/com/coursework/confe
 | **Creative features in the user app** | **Scan QR**: import a QR image made by the admin app → open that session from Firebase. Invalid images, non-session codes and missing sessions are handled. **Export schedule** from Event Details. | `UserApp/Services/QrService.cs`, `UserApp/Services/ExportService.cs`, `UserApp/Pages/EventsPage.xaml.cs` |
 
 Unit tests (`AdminApp/app/src/test/...`): `ValidationUtilsTest` (date, time, email, phone) and `ScheduleUtilsTest`.
-Screenshots of every feature: `AdminApp/screenshots/` (A01…F03) and `UserApp/screenshots/` (G01…H05, F04…F09).
 
 ---
 
