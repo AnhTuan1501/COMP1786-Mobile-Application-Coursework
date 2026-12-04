@@ -10,9 +10,9 @@ public partial class SessionDetailsPage : ContentPage
         BindingContext = session;
 
         eventLabel.Text = eventName;
-        speakerLabel.Text = "Speaker: " + OrNotProvided(session.Speaker);
-        roomLabel.Text = "Room: " + OrNotProvided(session.Room);
-        descriptionLabel.Text = "Description: " + OrNotProvided(session.Description);
+        speakerLabel.Text = OrNotProvided(session.Speaker);
+        roomLabel.Text = OrNotProvided(session.Room);
+        descriptionLabel.Text = OrNotProvided(session.Description);
     }
 
     private static string OrNotProvided(string value)

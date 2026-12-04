@@ -13,9 +13,9 @@ public partial class EventDetailsPage : ContentPage
         currentEvent = ev;
         BindingContext = currentEvent;
 
-        descriptionLabel.Text = "Description: " + OrNotProvided(ev.Description);
-        emailLabel.Text = "Contact email: " + OrNotProvided(ev.ContactEmail);
-        phoneLabel.Text = "Contact phone: " + OrNotProvided(ev.ContactPhone);
+        descriptionLabel.Text = OrNotProvided(ev.Description);
+        emailLabel.Text = OrNotProvided(ev.ContactEmail);
+        phoneLabel.Text = OrNotProvided(ev.ContactPhone);
     }
 
     private static string OrNotProvided(string value)

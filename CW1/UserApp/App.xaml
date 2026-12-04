@@ -1,7 +1,8 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:UserApp.Models"
+             xmlns:converters="clr-namespace:UserApp.Converters"
              x:Class="UserApp.App">
     <Application.Resources>
         <ResourceDictionary>
@@ -9,6 +10,8 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <converters:DateOverlineConverter x:Key="DateOverline" />
 
             <!-- One event card, shared by the Events, Search and Favourites pages -->
             <DataTemplate x:Key="EventCardTemplate" x:DataType="models:Event">
@@ -19,24 +22,27 @@
                             <Setter Property="Opacity" Value="0.5" />
                         </DataTrigger>
                     </Border.Triggers>
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="{Binding Name}" Style="{StaticResource TitleLabel}" />
-                            <Label Text="{Binding Date, StringFormat='Date: {0}'}" Style="{StaticResource DetailLabel}" />
-                            <Label Text="{Binding Organiser, StringFormat='Organiser: {0}'}" Style="{StaticResource DetailLabel}" />
-                            <HorizontalStackLayout Spacing="6" Margin="0,4,0,0" IsVisible="{Binding IsAvailable}">
-                                <Border Style="{StaticResource ChipBorder}">
-                                    <Label Text="{Binding Type}" Style="{StaticResource ChipLabel}" />
-                                </Border>
-                                <Border Style="{StaticResource ChipBorder}">
-                                    <Label Text="{Binding Status}" Style="{StaticResource ChipLabel}" />
-                                </Border>
-                                <Border Style="{StaticResource ChipBorder}">
-                                    <Label Text="{Binding SessionCountText}" Style="{StaticResource ChipLabel}" />
-                                </Border>
-                            </HorizontalStackLayout>
-                        </VerticalStackLayout>
-                        <Label Grid.Column="1" Text="{Binding FavouriteIcon}" Style="{StaticResource StarLabel}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12">
+                        <!-- Date overline, e.g. 15 MAR 2027 -->
+                        <Label Text="{Binding Date, Converter={StaticResource DateOverline}}" Style="{StaticResource OverlineLabel}" />
+                        <!-- Favourite star in the top-right corner -->
+                        <Label Grid.Column="1" Grid.RowSpan="2" Text="{Binding FavouriteIcon}" Style="{StaticResource StarLabel}" />
+
+                        <Label Grid.Row="1" Text="{Binding Name}" Style="{StaticResource TitleLabel}" Margin="0,6,0,0" />
+                        <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Organiser, StringFormat='by {0}'}"
+                               Style="{StaticResource DetailLabel}" Margin="0,2,0,0" />
+
+                        <!-- One quiet metadata line instead of coloured chips -->
+                        <Label Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource MetaLabel}" Margin="0,14,0,0"
+                               IsVisible="{Binding IsAvailable}">
+                            <Label.Text>
+                                <MultiBinding StringFormat="{}{0}  •  {1}  •  {2}">
+                                    <Binding Path="Type" />
+                                    <Binding Path="Status" />
+                                    <Binding Path="SessionCountText" />
+                                </MultiBinding>
+                            </Label.Text>
+                        </Label>
                     </Grid>
                 </Border>
             </DataTemplate>

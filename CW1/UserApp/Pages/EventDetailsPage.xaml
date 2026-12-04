@@ -7,34 +7,59 @@
              Title="Event Details">
 
     <ScrollView>
-        <VerticalStackLayout Padding="0,8,0,24">
+        <VerticalStackLayout Padding="0,4,0,28">
 
+            <!-- Event header -->
+            <VerticalStackLayout Padding="20,0" Spacing="6">
+                <Label Text="{Binding Date, Converter={StaticResource DateOverline}}" Style="{StaticResource OverlineLabel}" />
+                <Label Text="{Binding Name}" Style="{StaticResource PageTitleLabel}" FontSize="26" />
+                <Label Text="{Binding Organiser, StringFormat='by {0}'}" Style="{StaticResource SubtitleLabel}" />
+                <Label Style="{StaticResource MetaLabel}" Margin="0,8,0,0">
+                    <Label.Text>
+                        <MultiBinding StringFormat="{}{0}  •  {1}">
+                            <Binding Path="Type" />
+                            <Binding Path="Status" />
+                        </MultiBinding>
+                    </Label.Text>
+                </Label>
+                <BoxView Style="{StaticResource RuleLine}" Margin="0,14,0,6" />
+            </VerticalStackLayout>
+
+            <!-- Key facts and contact details: small caption above each value -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="{Binding Name}" Style="{StaticResource TitleLabel}" FontSize="22" />
-                    <HorizontalStackLayout Spacing="6">
-                        <Border Style="{StaticResource ChipBorder}">
-                            <Label Text="{Binding Type}" Style="{StaticResource ChipLabel}" />
-                        </Border>
-                        <Border Style="{StaticResource ChipBorder}">
-                            <Label Text="{Binding Status}" Style="{StaticResource ChipLabel}" />
-                        </Border>
-                    </HorizontalStackLayout>
-                    <Label Text="{Binding Date, StringFormat='Date: {0}'}" Style="{StaticResource DetailLabel}" />
-                    <Label Text="{Binding Location, StringFormat='Location: {0}'}" Style="{StaticResource DetailLabel}" />
-                    <Label Text="{Binding Organiser, StringFormat='Organiser: {0}'}" Style="{StaticResource DetailLabel}" />
-                    <Label x:Name="descriptionLabel" Style="{StaticResource DetailLabel}" />
-                    <Label x:Name="emailLabel" Style="{StaticResource DetailLabel}" />
-                    <Label x:Name="phoneLabel" Style="{StaticResource DetailLabel}" />
-
-                    <Button x:Name="favouriteButton" Clicked="OnFavouriteClicked" Margin="0,8,0,0" />
-                    <Button Text="Export schedule" Clicked="OnExportClicked"
-                            BackgroundColor="Transparent" BorderColor="{StaticResource Primary}" BorderWidth="1"
-                            TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="Location" Style="{StaticResource MetaLabel}" />
+                        <Label Text="{Binding Location}" Style="{StaticResource DetailLabel}" FontSize="15" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="Organiser" Style="{StaticResource MetaLabel}" />
+                        <Label Text="{Binding Organiser}" Style="{StaticResource DetailLabel}" FontSize="15" />
+                    </VerticalStackLayout>
+                    <BoxView Style="{StaticResource RuleLine}" />
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="About" Style="{StaticResource MetaLabel}" />
+                        <Label x:Name="descriptionLabel" Style="{StaticResource DetailLabel}" FontSize="15" />
+                    </VerticalStackLayout>
+                    <BoxView Style="{StaticResource RuleLine}" />
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="Contact" Style="{StaticResource MetaLabel}" />
+                        <Label x:Name="emailLabel" Style="{StaticResource DetailLabel}" FontSize="15" />
+                        <Label x:Name="phoneLabel" Style="{StaticResource DetailLabel}" FontSize="15" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 
-            <Label x:Name="sessionsHeader" Text="Sessions" Style="{StaticResource SectionLabel}" />
+            <VerticalStackLayout Padding="20,10,20,0" Spacing="10">
+                <Button x:Name="favouriteButton" Clicked="OnFavouriteClicked" />
+                <Button Text="Export schedule" Clicked="OnExportClicked" Style="{StaticResource OutlineButton}" />
+            </VerticalStackLayout>
+
+            <!-- Sessions section header -->
+            <VerticalStackLayout Padding="20,28,20,8">
+                <Label x:Name="sessionsHeader" Text="Sessions" Style="{StaticResource SectionLabel}" />
+                <BoxView Style="{StaticResource RuleLine}" Margin="0,6,0,0" />
+            </VerticalStackLayout>
             <Label x:Name="sessionsMessage" Style="{StaticResource MessageLabel}" IsVisible="False" />
 
             <!-- Sessions of this event, sorted by time -->
@@ -46,12 +71,12 @@
                                 <TapGestureRecognizer Tapped="OnSessionTapped" />
                             </Border.GestureRecognizers>
                             <Grid ColumnDefinitions="64,*">
-                                <Label Text="{Binding Time}" FontSize="18" FontAttributes="Bold"
-                                       TextColor="{StaticResource Primary}" />
-                                <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Time}" FontFamily="OpenSansSemibold" FontSize="16" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource AccentText}, Dark={StaticResource DarkAccent}}" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                    <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontAttributes="Bold" FontSize="16" />
                                     <Label Text="{Binding SpeakerAndRoom}" Style="{StaticResource DetailLabel}" />
-                                    <Label Text="{Binding Type}" Style="{StaticResource DetailLabel}" FontSize="12" />
+                                    <Label Text="{Binding Type}" Style="{StaticResource MetaLabel}" Margin="0,4,0,0" />
                                 </VerticalStackLayout>
                             </Grid>
                         </Border>

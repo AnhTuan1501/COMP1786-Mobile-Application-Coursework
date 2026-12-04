@@ -7,17 +7,18 @@
     <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- Search by (part of) the event name; results update while typing -->
-        <SearchBar x:Name="nameSearchBar"
-                   Placeholder="Search by event name"
-                   TextChanged="OnSearchChanged"
-                   Margin="8,8,8,0" />
+        <Border Style="{StaticResource CardBorder}" Padding="4,0" Margin="20,8,20,0">
+            <SearchBar x:Name="nameSearchBar"
+                       Placeholder="Search by event name"
+                       TextChanged="OnSearchChanged" />
+        </Border>
 
         <!-- Optional date filter -->
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Padding="16,0" ColumnSpacing="8">
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Padding="12,8,20,0" ColumnSpacing="4">
             <CheckBox x:Name="dateCheckBox" CheckedChanged="OnDateFilterChanged" VerticalOptions="Center" />
             <Label Grid.Column="1" Text="Only events on this date" VerticalOptions="Center"
                    Style="{StaticResource DetailLabel}" />
-            <DatePicker x:Name="datePicker" Grid.Column="2" Format="dd/MM/yyyy"
+            <DatePicker x:Name="datePicker" Grid.Column="2" Format="dd MMM yyyy"
                         DateSelected="OnDateSelected" VerticalOptions="Center" />
         </Grid>
 
@@ -26,8 +27,17 @@
                         SelectionChanged="OnEventSelected"
                         ItemTemplate="{StaticResource EventCardTemplate}">
             <CollectionView.Header>
-                <Label x:Name="resultLabel" Style="{StaticResource SectionLabel}" />
+                <VerticalStackLayout Padding="20,12,20,10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Results" Style="{StaticResource SectionLabel}" VerticalOptions="End" />
+                        <Label x:Name="resultLabel" Grid.Column="1" Style="{StaticResource CountLabel}" VerticalOptions="End" />
+                    </Grid>
+                    <BoxView Style="{StaticResource RuleLine}" Margin="0,6,0,0" />
+                </VerticalStackLayout>
             </CollectionView.Header>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="16" Color="Transparent" BackgroundColor="Transparent" />
+            </CollectionView.Footer>
             <CollectionView.EmptyView>
                 <Label x:Name="emptyLabel" Text="No events found" Style="{StaticResource MessageLabel}" />
             </CollectionView.EmptyView>

@@ -5,15 +5,26 @@
              Title="Favourites">
 
     <Grid RowDefinitions="Auto,*">
-        <Label x:Name="messageLabel" Style="{StaticResource MessageLabel}" IsVisible="False" Margin="16,8" />
+        <Label x:Name="messageLabel" Style="{StaticResource MessageLabel}" IsVisible="False" Margin="20,8" />
 
         <CollectionView x:Name="favouritesList" Grid.Row="1"
                         SelectionMode="Single"
                         SelectionChanged="OnFavouriteSelected"
                         ItemTemplate="{StaticResource EventCardTemplate}">
             <CollectionView.Header>
-                <Label x:Name="countLabel" Style="{StaticResource SectionLabel}" />
+                <VerticalStackLayout Padding="20,4,20,10" Spacing="4">
+                    <Label Text="Saved events" Style="{StaticResource PageTitleLabel}" />
+                    <Label Text="Your favourites, kept on this device" Style="{StaticResource SubtitleLabel}" />
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,24,0,0">
+                        <Label Text="Favourites" Style="{StaticResource SectionLabel}" VerticalOptions="End" />
+                        <Label x:Name="countLabel" Grid.Column="1" Style="{StaticResource CountLabel}" VerticalOptions="End" />
+                    </Grid>
+                    <BoxView Style="{StaticResource RuleLine}" Margin="0,6,0,0" />
+                </VerticalStackLayout>
             </CollectionView.Header>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="16" Color="Transparent" BackgroundColor="Transparent" />
+            </CollectionView.Footer>
             <CollectionView.EmptyView>
                 <Label Text="No favourite events yet.&#10;Open an event and tap &quot;Add to favourites&quot;."
                        Style="{StaticResource MessageLabel}" />
