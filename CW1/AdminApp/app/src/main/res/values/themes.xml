@@ -1,11 +1,44 @@
 <resources>
-    <style name="Theme.ConferenceAdmin" parent="Theme.MaterialComponents.Light.DarkActionBar">
+    <style name="Theme.ConferenceAdmin" parent="Theme.MaterialComponents.Light">
         <item name="colorPrimary">@color/brand</item>
-        <item name="colorPrimaryVariant">@color/brand_dark</item>
+        <item name="colorPrimaryVariant">@color/brand_accent_dark</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/brand</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="android:statusBarColor">@color/brand_dark</item>
+        <item name="android:textColorPrimary">@color/brand_dark</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/screen_background</item>
+        <item name="actionBarStyle">@style/AppBar</item>
+        <item name="actionBarTheme">@style/AppBarTheme</item>
+        <item name="materialButtonStyle">@style/AppButton</item>
+    </style>
+
+    <!-- White top bar with a small indigo title -->
+    <style name="AppBar" parent="Widget.MaterialComponents.Light.ActionBar.Solid">
+        <item name="background">@color/white</item>
+        <item name="elevation">1dp</item>
+        <item name="titleTextStyle">@style/AppBarTitle</item>
+    </style>
+
+    <style name="AppBarTitle" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/brand</item>
+    </style>
+
+    <!-- Indigo back arrow, overflow and menu icons -->
+    <style name="AppBarTheme" parent="ThemeOverlay.MaterialComponents.ActionBar">
+        <item name="colorControlNormal">@color/brand</item>
+        <item name="android:textColorPrimary">@color/brand</item>
+    </style>
+
+    <style name="AppButton" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">6dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
     </style>
 </resources>

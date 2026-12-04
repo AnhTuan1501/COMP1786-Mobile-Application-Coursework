@@ -14,8 +14,8 @@
             android:id="@+id/timeText"
             android:layout_width="64dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/brand"
-            android:textSize="18sp"
+            android:textColor="@color/brand_accent_dark"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -29,7 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/brand_dark"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -50,7 +50,7 @@
                     style="@style/TypeLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@color/brand" />
+                    android:background="@color/brand_light" />
 
                 <TextView
                     android:id="@+id/idText"

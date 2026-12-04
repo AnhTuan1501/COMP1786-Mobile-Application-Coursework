@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="screen_padding">16dp</dimen>
-    <dimen name="card_padding">16dp</dimen>
-    <dimen name="item_spacing">12dp</dimen>
-    <dimen name="list_bottom_space">88dp</dimen>
+    <dimen name="screen_padding">12dp</dimen>
+    <dimen name="card_padding">12dp</dimen>
+    <dimen name="item_spacing">8dp</dimen>
+    <dimen name="list_bottom_space">80dp</dimen>
 </resources>
