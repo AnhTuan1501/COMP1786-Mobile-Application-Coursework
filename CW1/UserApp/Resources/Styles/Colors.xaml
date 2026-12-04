@@ -4,47 +4,48 @@
 
     <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
 
-    <!-- ===== App palette: ivory + charcoal, one deep-gold accent ===== -->
-    <Color x:Key="Ivory">#F7F5F0</Color>          <!-- page background -->
-    <Color x:Key="Surface">#FFFFFF</Color>        <!-- cards, bars -->
-    <Color x:Key="Hairline">#E4DFD5</Color>       <!-- card borders, rules -->
-    <Color x:Key="Charcoal">#1C1C1E</Color>       <!-- main text, buttons -->
-    <Color x:Key="Graphite">#2B2B2E</Color>       <!-- secondary text -->
-    <Color x:Key="Muted">#77746E</Color>          <!-- metadata -->
-    <Color x:Key="Accent">#B08D57</Color>         <!-- deep gold: stars, selected tab -->
-    <Color x:Key="AccentText">#85673A</Color>     <!-- darker gold for small text (AA contrast) -->
+    <!-- ===== App palette: white + teal accent, navy text ===== -->
+    <Color x:Key="PageBg">#FFFFFF</Color>         <!-- page and bars -->
+    <Color x:Key="Surface">#FFFFFF</Color>        <!-- cards -->
+    <Color x:Key="Soft">#F4F7F9</Color>           <!-- light grey surfaces -->
+    <Color x:Key="Line">#E3E8EC</Color>           <!-- borders, rules -->
+    <Color x:Key="Navy">#1F2D3D</Color>           <!-- main text -->
+    <Color x:Key="Muted">#6B7785</Color>          <!-- metadata -->
+    <Color x:Key="Teal">#1E9AAE</Color>           <!-- accent, buttons, selected tab -->
+    <Color x:Key="TealDark">#177C8C</Color>       <!-- pressed / small teal text -->
+    <Color x:Key="ChipBg">#E6F5F7</Color>         <!-- chip background -->
 
     <!-- Dark mode equivalents -->
-    <Color x:Key="DarkBackground">#141416</Color>
-    <Color x:Key="DarkSurface">#1E1E21</Color>
-    <Color x:Key="DarkHairline">#34343A</Color>
-    <Color x:Key="DarkText">#F2EFE8</Color>
-    <Color x:Key="DarkSecondaryText">#D6D2C9</Color>
-    <Color x:Key="DarkMuted">#9C988F</Color>
-    <Color x:Key="DarkAccent">#C9A66B</Color>
+    <Color x:Key="DarkBackground">#121A22</Color>
+    <Color x:Key="DarkSurface">#1A2530</Color>
+    <Color x:Key="DarkLine">#2C3A47</Color>
+    <Color x:Key="DarkText">#E8EEF2</Color>
+    <Color x:Key="DarkMuted">#9AA6B2</Color>
+    <Color x:Key="DarkTeal">#4FC3D3</Color>
+    <Color x:Key="DarkChipBg">#1F3A40</Color>
 
     <!-- Template keys, mapped onto the palette so the default control styles follow it -->
-    <Color x:Key="Primary">#1C1C1E</Color>
-    <Color x:Key="PrimaryDark">#F2EFE8</Color>
-    <Color x:Key="PrimaryDarkText">#1C1C1E</Color>
-    <Color x:Key="Secondary">#EFEBE3</Color>
-    <Color x:Key="SecondaryDarkText">#C9A66B</Color>
-    <Color x:Key="Tertiary">#2B2B2E</Color>
+    <Color x:Key="Primary">#1F2D3D</Color>
+    <Color x:Key="PrimaryDark">#E8EEF2</Color>
+    <Color x:Key="PrimaryDarkText">#1F2D3D</Color>
+    <Color x:Key="Secondary">#E6F5F7</Color>
+    <Color x:Key="SecondaryDarkText">#4FC3D3</Color>
+    <Color x:Key="Tertiary">#1F2D3D</Color>
 
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
-    <Color x:Key="Magenta">#B08D57</Color>
-    <Color x:Key="MidnightBlue">#1C1C1E</Color>
-    <Color x:Key="OffBlack">#141416</Color>
+    <Color x:Key="Magenta">#1E9AAE</Color>
+    <Color x:Key="MidnightBlue">#1F2D3D</Color>
+    <Color x:Key="OffBlack">#121A22</Color>
 
-    <Color x:Key="Gray100">#E6E3DD</Color>
-    <Color x:Key="Gray200">#CCC8C0</Color>
-    <Color x:Key="Gray300">#ACA8A0</Color>
-    <Color x:Key="Gray400">#918D86</Color>
-    <Color x:Key="Gray500">#6F6C66</Color>
-    <Color x:Key="Gray600">#45433F</Color>
-    <Color x:Key="Gray900">#222224</Color>
-    <Color x:Key="Gray950">#141416</Color>
+    <Color x:Key="Gray100">#E3E8EC</Color>
+    <Color x:Key="Gray200">#CBD3DA</Color>
+    <Color x:Key="Gray300">#A9B4BE</Color>
+    <Color x:Key="Gray400">#8A96A2</Color>
+    <Color x:Key="Gray500">#6B7785</Color>
+    <Color x:Key="Gray600">#4A5664</Color>
+    <Color x:Key="Gray900">#1F2D3D</Color>
+    <Color x:Key="Gray950">#121A22</Color>
 
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>

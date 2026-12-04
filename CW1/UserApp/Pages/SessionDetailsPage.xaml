@@ -6,44 +6,44 @@
              x:DataType="models:Session"
              Title="Session Details">
 
+    <Shell.TitleView>
+        <Label Text="Session Details" Style="{StaticResource BarTitle}" />
+    </Shell.TitleView>
+
     <ScrollView>
-        <VerticalStackLayout Padding="0,4,0,28">
+        <VerticalStackLayout Padding="0,4,0,16">
 
-            <!-- Session header: parent event as overline, then title and time/type -->
-            <VerticalStackLayout Padding="20,0" Spacing="6">
-                <Label x:Name="eventLabel" Style="{StaticResource OverlineLabel}" />
-                <Label Text="{Binding Name}" Style="{StaticResource PageTitleLabel}" FontSize="26" />
-                <Label Style="{StaticResource MetaLabel}" Margin="0,6,0,0">
-                    <Label.Text>
-                        <MultiBinding StringFormat="{}{0}  •  {1}">
-                            <Binding Path="Time" />
-                            <Binding Path="Type" />
-                        </MultiBinding>
-                    </Label.Text>
-                </Label>
-                <BoxView Style="{StaticResource RuleLine}" Margin="0,14,0,6" />
-            </VerticalStackLayout>
-
+            <!-- Compact header card: parent event, title, time and type -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="16">
-                    <VerticalStackLayout Spacing="3">
-                        <Label Text="Speaker" Style="{StaticResource MetaLabel}" />
-                        <Label x:Name="speakerLabel" Style="{StaticResource DetailLabel}" FontSize="15" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="3">
-                        <Label Text="Room" Style="{StaticResource MetaLabel}" />
-                        <Label x:Name="roomLabel" Style="{StaticResource DetailLabel}" FontSize="15" />
-                    </VerticalStackLayout>
-                    <BoxView Style="{StaticResource RuleLine}" />
-                    <VerticalStackLayout Spacing="3">
-                        <Label Text="About" Style="{StaticResource MetaLabel}" />
-                        <Label x:Name="descriptionLabel" Style="{StaticResource DetailLabel}" FontSize="15" />
-                    </VerticalStackLayout>
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="eventLabel" Style="{StaticResource MetaLabel}" />
+                    <Label Text="{Binding Name}" Style="{StaticResource HeaderTitle}" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding Time}" Style="{StaticResource ChipText}" />
+                        </Border>
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding Type}" Style="{StaticResource ChipText}" />
+                        </Border>
+                    </HorizontalStackLayout>
+                    <Grid ColumnDefinitions="76,*" RowDefinitions="Auto,Auto" RowSpacing="4" Margin="0,4,0,0">
+                        <Label Text="Speaker" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                        <Label x:Name="speakerLabel" Grid.Column="1" Style="{StaticResource DetailLabel}" />
+                        <Label Grid.Row="1" Text="Room" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                        <Label x:Name="roomLabel" Grid.Row="1" Grid.Column="1" Style="{StaticResource DetailLabel}" />
+                    </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Label Text="{Binding Id, StringFormat='Session ID: {0}'}" Style="{StaticResource MetaLabel}"
-                   TextTransform="None" CharacterSpacing="0.3" Margin="20,12,20,0" />
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="About" Style="{StaticResource CaptionLabel}" />
+                    <Label x:Name="descriptionLabel" Style="{StaticResource DetailLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding Id, StringFormat='Session ID: {0}'}" Style="{StaticResource MetaLabel}" FontSize="11"
+                   Margin="16,6,16,0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

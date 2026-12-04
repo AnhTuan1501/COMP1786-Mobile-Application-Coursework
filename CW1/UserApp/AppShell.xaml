@@ -11,7 +11,7 @@
                       ContentTemplate="{DataTemplate pages:EventsPage}" Route="events" />
         <ShellContent Title="Search" Icon="tab_search.png"
                       ContentTemplate="{DataTemplate pages:SearchPage}" Route="search" />
-        <ShellContent Title="Favourites" Icon="tab_favourites.png"
+        <ShellContent Title="Saved" Icon="tab_favourites.png"
                       ContentTemplate="{DataTemplate pages:FavouritesPage}" Route="favourites" />
     </TabBar>
 </Shell>

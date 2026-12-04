@@ -4,21 +4,28 @@
              x:Class="UserApp.Pages.SearchPage"
              Title="Search">
 
+    <Shell.TitleView>
+        <Label Text="Search" Style="{StaticResource BarTitle}" />
+    </Shell.TitleView>
+
     <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- Search by (part of) the event name; results update while typing -->
-        <Border Style="{StaticResource CardBorder}" Padding="4,0" Margin="20,8,20,0">
+        <Border Style="{StaticResource CardBorder}" Padding="0" Margin="12,8,12,0" HeightRequest="42"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Soft}, Dark={StaticResource DarkSurface}}">
             <SearchBar x:Name="nameSearchBar"
                        Placeholder="Search by event name"
+                       FontSize="13"
+                       VerticalOptions="Center"
                        TextChanged="OnSearchChanged" />
         </Border>
 
         <!-- Optional date filter -->
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Padding="12,8,20,0" ColumnSpacing="4">
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Padding="4,2,12,0" ColumnSpacing="0">
             <CheckBox x:Name="dateCheckBox" CheckedChanged="OnDateFilterChanged" VerticalOptions="Center" />
-            <Label Grid.Column="1" Text="Only events on this date" VerticalOptions="Center"
+            <Label Grid.Column="1" Text="Filter by date" VerticalOptions="Center"
                    Style="{StaticResource DetailLabel}" />
-            <DatePicker x:Name="datePicker" Grid.Column="2" Format="dd MMM yyyy"
+            <DatePicker x:Name="datePicker" Grid.Column="2" Format="dd MMM yyyy" FontSize="13"
                         DateSelected="OnDateSelected" VerticalOptions="Center" />
         </Grid>
 
@@ -27,16 +34,10 @@
                         SelectionChanged="OnEventSelected"
                         ItemTemplate="{StaticResource EventCardTemplate}">
             <CollectionView.Header>
-                <VerticalStackLayout Padding="20,12,20,10">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Results" Style="{StaticResource SectionLabel}" VerticalOptions="End" />
-                        <Label x:Name="resultLabel" Grid.Column="1" Style="{StaticResource CountLabel}" VerticalOptions="End" />
-                    </Grid>
-                    <BoxView Style="{StaticResource RuleLine}" Margin="0,6,0,0" />
-                </VerticalStackLayout>
+                <Label x:Name="resultLabel" Text="Results" Style="{StaticResource SectionLabel}" Margin="16,4,16,2" />
             </CollectionView.Header>
             <CollectionView.Footer>
-                <BoxView HeightRequest="16" Color="Transparent" BackgroundColor="Transparent" />
+                <BoxView HeightRequest="8" Color="Transparent" BackgroundColor="Transparent" />
             </CollectionView.Footer>
             <CollectionView.EmptyView>
                 <Label x:Name="emptyLabel" Text="No events found" Style="{StaticResource MessageLabel}" />

@@ -2,7 +2,7 @@
     >
 
     <Style TargetType="ActivityIndicator">
-        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource DarkAccent}}" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
     </Style>
 
     <Style TargetType="IndicatorView">
@@ -21,15 +21,15 @@
     </Style>
 
     <Style TargetType="Button">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ivory}, Dark={StaticResource Charcoal}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource DarkBackground}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
         <Setter Property="FontFamily" Value="OpenSansSemibold"/>
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="CharacterSpacing" Value="0.4"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="CharacterSpacing" Value="0.6"/>
         <Setter Property="BorderWidth" Value="0"/>
         <Setter Property="CornerRadius" Value="6"/>
-        <Setter Property="Padding" Value="16,12"/>
-        <Setter Property="MinimumHeightRequest" Value="48"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
         <Setter Property="MinimumWidthRequest" Value="44"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -41,6 +41,11 @@
                             <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
                         </VisualState.Setters>
                     </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource TealDark}" />
+                        </VisualState.Setters>
+                    </VisualState>
                     <VisualState x:Name="PointerOver" />
                 </VisualStateGroup>
             </VisualStateGroupList>
@@ -48,7 +53,7 @@
     </Style>
 
     <Style TargetType="CheckBox">
-        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource DarkAccent}}" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
         <Setter Property="MinimumHeightRequest" Value="44"/>
         <Setter Property="MinimumWidthRequest" Value="44"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -153,7 +158,7 @@
     </Style>
 
     <Style TargetType="Label">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Navy}, Dark={StaticResource DarkText}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
@@ -246,11 +251,11 @@
     </Style>
 
     <Style TargetType="RefreshView">
-        <Setter Property="RefreshColor" Value="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource DarkAccent}}" />
+        <Setter Property="RefreshColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
     </Style>
 
     <Style TargetType="SearchBar">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Navy}, Dark={StaticResource DarkText}}" />
         <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
         <Setter Property="CancelButtonColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
@@ -380,21 +385,21 @@
 
     <Style TargetType="Page" ApplyToDerivedTypes="True">
         <Setter Property="Padding" Value="0"/>
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Ivory}, Dark={StaticResource DarkBackground}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PageBg}, Dark={StaticResource DarkBackground}}" />
     </Style>
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
         <!-- Top bar: same ivory as the page, charcoal title, gold actions -->
-        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource Ivory}, Dark={StaticResource DarkBackground}}" />
-        <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource AccentText}, Dark={StaticResource DarkAccent}}" />
-        <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource PageBg}, Dark={StaticResource DarkBackground}}" />
+        <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
+        <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
         <Setter Property="Shell.DisabledColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
         <Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
         <Setter Property="Shell.NavBarHasShadow" Value="False" />
         <!-- Bottom tabs: white bar, gold for the selected tab, muted grey for the others -->
         <Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource DarkSurface}}" />
-        <Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource DarkAccent}}" />
-        <Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource AccentText}, Dark={StaticResource DarkAccent}}" />
+        <Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
+        <Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
         <Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
     </Style>
 
@@ -412,107 +417,121 @@
     </Style>
 
     <!-- ===== Styles for the Conference Events app ===== -->
-    <!-- Type scale: 28 page title / 26 detail title / 19 card title / 14 body / 11 overline -->
+    <!-- Type scale (sp): bar title 18 / section 16 / card title 15 / body 13 / meta 12 / chip 10.5 -->
 
-    <!-- Card used for events and sessions in lists: white, hairline border, modest radius -->
+    <!-- Small brand-style title in the top bar -->
+    <Style x:Key="BarTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
+    </Style>
+
+    <!-- Card for events and sessions: white, thin grey border, small radius -->
     <Style x:Key="CardBorder" TargetType="Border">
         <Setter Property="StrokeShape" Value="RoundRectangle 8" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource DarkHairline}}" />
-        <Setter Property="Padding" Value="18,16" />
-        <Setter Property="Margin" Value="20,6" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Line}, Dark={StaticResource DarkLine}}" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Margin" Value="12,6" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource DarkSurface}}" />
     </Style>
 
-    <!-- Large page title shown at the top of a list page -->
-    <Style x:Key="PageTitleLabel" TargetType="Label">
+    <!-- Title on a details page header -->
+    <Style x:Key="HeaderTitle" TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
-        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontSize" Value="16" />
         <Setter Property="FontAttributes" Value="Bold" />
-        <Setter Property="CharacterSpacing" Value="0.2" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
-    </Style>
-
-    <Style x:Key="SubtitleLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Navy}, Dark={StaticResource DarkText}}" />
     </Style>
 
     <Style x:Key="TitleLabel" TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
-        <Setter Property="FontSize" Value="19" />
+        <Setter Property="FontSize" Value="15" />
         <Setter Property="FontAttributes" Value="Bold" />
-        <Setter Property="CharacterSpacing" Value="0.2" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Navy}, Dark={StaticResource DarkText}}" />
     </Style>
 
     <Style x:Key="DetailLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="LineHeight" Value="1.2" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Graphite}, Dark={StaticResource DarkSecondaryText}}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Navy}, Dark={StaticResource DarkText}}" />
     </Style>
 
-    <!-- Small uppercase line above a title, e.g. "15 MAR 2027" -->
-    <Style x:Key="OverlineLabel" TargetType="Label">
+    <!-- Muted metadata, e.g. date and organiser -->
+    <Style x:Key="MetaLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
+    </Style>
+
+    <!-- Small grey uppercase caption above a value or section -->
+    <Style x:Key="CaptionLabel" TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
         <Setter Property="FontSize" Value="11" />
-        <Setter Property="CharacterSpacing" Value="1.5" />
-        <Setter Property="TextTransform" Value="Uppercase" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AccentText}, Dark={StaticResource DarkAccent}}" />
-    </Style>
-
-    <!-- Quiet uppercase metadata line, e.g. "CONFERENCE  •  UPCOMING  •  2 SESSIONS" -->
-    <Style x:Key="MetaLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="11" />
-        <Setter Property="CharacterSpacing" Value="1.2" />
+        <Setter Property="CharacterSpacing" Value="0.8" />
         <Setter Property="TextTransform" Value="Uppercase" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
     </Style>
 
-    <!-- Section heading: small uppercase label (used with a thin rule below it) -->
+    <!-- Small section header, e.g. "Upcoming events · 2" -->
     <Style x:Key="SectionLabel" TargetType="Label">
         <Setter Property="FontFamily" Value="OpenSansSemibold" />
-        <Setter Property="FontSize" Value="11" />
-        <Setter Property="CharacterSpacing" Value="1.6" />
-        <Setter Property="TextTransform" Value="Uppercase" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Navy}, Dark={StaticResource DarkText}}" />
     </Style>
 
-    <!-- Small muted count shown at the right of a section heading -->
-    <Style x:Key="CountLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="HorizontalOptions" Value="End" />
+    <!-- Small chip: light teal background, teal text -->
+    <Style x:Key="Chip" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 4" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="6,2" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ChipBg}, Dark={StaticResource DarkChipBg}}" />
+    </Style>
+    <Style x:Key="ChipText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TealDark}, Dark={StaticResource DarkTeal}}" />
+    </Style>
+    <!-- Grey variant of the chip -->
+    <Style x:Key="ChipGrey" TargetType="Border" BasedOn="{StaticResource Chip}">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Soft}, Dark={StaticResource DarkLine}}" />
+    </Style>
+    <Style x:Key="ChipGreyText" TargetType="Label" BasedOn="{StaticResource ChipText}">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
     </Style>
 
     <!-- Thin horizontal rule -->
     <Style x:Key="RuleLine" TargetType="BoxView">
         <Setter Property="HeightRequest" Value="1" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource DarkHairline}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Line}, Dark={StaticResource DarkLine}}" />
     </Style>
 
+    <!-- Favourite star: grey outline when off (teal set by a trigger when on) -->
     <Style x:Key="StarLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="22" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource DarkAccent}}" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="VerticalOptions" Value="Start" />
         <Setter Property="Margin" Value="0,-4,0,0" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource DarkMuted}}" />
     </Style>
 
-    <!-- Secondary action: outlined charcoal button -->
+    <!-- Secondary action: outlined teal button -->
     <Style x:Key="OutlineButton" TargetType="Button">
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="BorderWidth" Value="1" />
-        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Charcoal}, Dark={StaticResource DarkText}}" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource Teal}, Dark={StaticResource DarkTeal}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TealDark}, Dark={StaticResource DarkTeal}}" />
     </Style>
 
     <!-- Empty, loading and error messages -->
     <Style x:Key="MessageLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="13" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="Margin" Value="32,40" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource DarkMuted}}" />
     </Style>
-
 
 </ResourceDictionary>

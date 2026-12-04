@@ -2,7 +2,11 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="UserApp.Pages.EventsPage"
-             Title="Events">
+             Title="Conference Events">
+
+    <Shell.TitleView>
+        <Label Text="Conference Events" Style="{StaticResource BarTitle}" />
+    </Shell.TitleView>
 
     <!-- Creative feature: open a session from a QR code image made by the admin app -->
     <ContentPage.ToolbarItems>
@@ -12,7 +16,7 @@
     <Grid RowDefinitions="Auto,*">
 
         <!-- Shown when the events could not be loaded (e.g. no internet) -->
-        <VerticalStackLayout x:Name="errorPanel" IsVisible="False" Padding="20,16" Spacing="12">
+        <VerticalStackLayout x:Name="errorPanel" IsVisible="False" Padding="16,12" Spacing="10">
             <Label x:Name="errorLabel" Style="{StaticResource MessageLabel}" Margin="0" />
             <Button Text="Try again" Clicked="OnRetryClicked" HorizontalOptions="Center" />
         </VerticalStackLayout>
@@ -24,20 +28,13 @@
                             SelectionChanged="OnEventSelected"
                             ItemTemplate="{StaticResource EventCardTemplate}">
                 <CollectionView.Header>
-                    <VerticalStackLayout Padding="20,4,20,10" Spacing="4">
-                        <Label Text="Conference Events" Style="{StaticResource PageTitleLabel}" />
-                        <Label Text="Talks, workshops and conferences published by organisers"
-                               Style="{StaticResource SubtitleLabel}" />
-                        <!-- Section header with the event count -->
-                        <Grid ColumnDefinitions="*,Auto" Margin="0,24,0,0">
-                            <Label Text="All events" Style="{StaticResource SectionLabel}" VerticalOptions="End" />
-                            <Label x:Name="countLabel" Grid.Column="1" Style="{StaticResource CountLabel}" VerticalOptions="End" />
-                        </Grid>
-                        <BoxView Style="{StaticResource RuleLine}" Margin="0,6,0,0" />
-                    </VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto" Padding="16,10,16,2">
+                        <Label Text="All events" Style="{StaticResource SectionLabel}" />
+                        <Label x:Name="countLabel" Grid.Column="1" Style="{StaticResource MetaLabel}" VerticalOptions="Center" />
+                    </Grid>
                 </CollectionView.Header>
                 <CollectionView.Footer>
-                    <BoxView HeightRequest="16" Color="Transparent" BackgroundColor="Transparent" />
+                    <BoxView HeightRequest="8" Color="Transparent" BackgroundColor="Transparent" />
                 </CollectionView.Footer>
                 <CollectionView.EmptyView>
                     <Label x:Name="emptyLabel" Text="Loading events…" Style="{StaticResource MessageLabel}" />
